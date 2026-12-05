@@ -961,7 +961,7 @@ const Video = (() => {
         Sheet.q('#vMsg').textContent = `بنجهز الشرايح: ${fmt(k + 1)} من ${fmt(list.length)}`; Sheet.q('#vBar').style.width = (k / list.length * 100) + '%';
         frames.push({ c: await Snap.slide(list[k].i), s: list[k].s, hold: PER });
       }
-      frames.push({ c: await Card.canvas(), s: { energy: 1 }, hold: 4.5 });
+      frames.push({ c: await Card.canvas(), s: { energy: 1 }, hold: 4.5, still: true }); // the card's footer sits at the edge, so it does not zoom
     } catch { Sheet.show('<h3>ما عرفناش نجهز الفيديو</h3><p>جرّب تاني بعد شوية.</p>'); return; }
     if (!Sheet.open) return;
     let acc = 0; frames.forEach(f => { f.at = acc; acc += f.hold; }); const total = acc;
@@ -981,7 +981,7 @@ const Video = (() => {
       const t = (performance.now() - t0) / 1000; if (t >= total) return done();
       let k = frames.findIndex(f => t < f.at + f.hold); if (k < 0) k = frames.length - 1;
       if (k !== cur) { cur = k; const s = frames[k].s; Music.setEnergy(s.energy ?? 2); if (s.cue === 'impact') Music.impact(); if (s.cue === 'riser') Music.riser(frames[k].hold - .2); }
-      const f = frames[k], lt = t - f.at, z = 1 + .035 * (lt / f.hold);
+      const f = frames[k], lt = t - f.at, z = f.still ? 1 : 1 + .035 * (lt / f.hold);
       x.fillStyle = '#000'; x.fillRect(0, 0, 1080, 1920);
       if (k > 0 && lt < FADE) { const e = 1 - Math.pow(1 - lt / FADE, 3); paint(frames[k - 1].c, 1.035, 1, 0); paint(f.c, z, e, -(1 - e) * 160); } else paint(f.c, z, 1, 0);
       const bar = Sheet.q('#vBar'); if (bar) bar.style.width = (t / total * 100) + '%';
