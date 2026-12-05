@@ -1,0 +1,12 @@
+{
+  "name": "claude-wrapped-egypt",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node scripts/wrapped.mjs --no-open --out preview"
+  }
+}

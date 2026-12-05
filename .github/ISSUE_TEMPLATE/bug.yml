@@ -1,0 +1,40 @@
+name: Bug / مشكلة
+description: Something broke or looks wrong. حاجة باظت أو شكلها غلط.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please don't paste your Wrapped JSON or HTML here: they hold your prompts and project names.
+        من فضلك ما تحطش ملف الـ JSON أو الـ HTML هنا، فيهم رسايلك وأسامي مشاريعك.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / حصل إيه؟
+      description: What you ran, what you expected, and what you got. A screenshot of the slide helps.
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node version (`node --version`)
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Windows, macOS, Linux]
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      placeholder: Chrome 131, Safari 18, ...
+  - type: textarea
+    id: log
+    attributes:
+      label: Terminal output
+      description: The lines the script printed (no prompts or file contents, please).
+      render: text

@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { GAP_CAP_MS, categorize, dayKey, inc, newAgg, scorePrompt, scoreReply } from './common.mjs';
+import { GAP_CAP_MS, categorize, dayKey, inc, newAgg, newModelRow, scorePrompt, scoreReply } from './common.mjs';
 
 // ---------- minimal zip reader (stored and deflate entries, zip64 sizes) ----------
 function readZip(file) {
@@ -88,7 +88,8 @@ function messageText(m) {
   return typeof m.content === 'string' ? m.content : '';
 }
 
-const CHAT_PROJECT = 'Claude app chats';
+// Shown in the Arabic story, so the labels are Egyptian Arabic.
+const CHAT_PROJECT = 'محادثات تطبيق Claude';
 
 // Turns the export into the same aggregate shape the Claude Code scanner produces, plus a chat summary.
 export function scanChatExport(input, year) {
@@ -135,7 +136,7 @@ export function scanChatExport(input, year) {
       if (sender === 'assistant') {
         chat.messages++; S.msgs++; A.assistantTurns++; day(dk).msgs++;
         if (text) scoreReply(A, text);
-        if (typeof model === 'string' && model) (A.models[model] ||= { msgs: 0, input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }).msgs++;
+        if (typeof model === 'string' && model) (A.models[model] ||= newModelRow()).msgs++;
       } else if (sender === 'human' || sender === 'user') {
         chat.messages++;
         if (!text) continue;
@@ -144,7 +145,7 @@ export function scanChatExport(input, year) {
         inc(A.entrypoints, 'claude.ai');
         const words = scorePrompt(A, text);
         if (S.textPrompts < 3) { S.text += ' ' + text.slice(0, 1500); S.textPrompts++; }
-        if (!A.firstPrompt || ts < A.firstPrompt.ts) A.firstPrompt = { ts, text: text.replace(/\s+/g, ' ').slice(0, 160), project: 'the Claude app' };
+        if (!A.firstPrompt || ts < A.firstPrompt.ts) A.firstPrompt = { ts, text: text.replace(/\s+/g, ' ').slice(0, 160), project: null, source: 'chat' };
         if (!A.longestPrompt || words > A.longestPrompt.words) A.longestPrompt = { ts, words };
       }
     }
@@ -152,7 +153,7 @@ export function scanChatExport(input, year) {
     chat.conversations++;
     for (const k of S.days) day(k).sessions++;
     if (!chat.longest || msgs.length > chat.longest.messages)
-      chat.longest = { name: String(conv.name || '').trim().slice(0, 80) || 'Untitled chat', messages: msgs.length, date: dayKey(new Date(S.start)) };
+      chat.longest = { name: String(conv.name || '').trim().slice(0, 80) || 'محادثة من غير عنوان', messages: msgs.length, date: dayKey(new Date(S.start)) };
     A.sessions.push({
       project: CHAT_PROJECT, cwd: null, start: S.start, end: S.end, activeMin: Math.round(S.activeMs / 60000),
       prompts: S.prompts, msgs: S.msgs, tokens: 0, entry: 'claude.ai', cat: categorize(S.text), weekday: new Date(S.start).getDay(),

@@ -30,7 +30,7 @@ It reads two sources:
    - If they say they downloaded their export but didn't give a path, look for the newest `data-*.zip` in their Downloads folder, tell them which file you found, and confirm before using it. It holds their private chats.
    - Otherwise run without `--chat`. Don't ask about an export unless step 3 finds no Claude Code history.
 
-3. Build the Wrapped. Pass any other arguments they gave (`--year`, `--name`). The script prints progress to stderr and the finished page path to stdout, then opens the page in their browser.
+3. Build the Wrapped. Pass any other arguments they gave (`--year`, `--name`). The name goes on the cover and the share card: if they didn't give one, ask once what name to use (Arabic is fine). Without `--name` it uses the first word of their git name, or no name at all. It never uses the computer's account name. The script prints progress to stderr and the finished page path to stdout, then opens the page in their browser.
 
    ```bash
    node "<this skill folder>/scripts/wrapped.mjs" [--chat "<export path>"]
@@ -69,12 +69,13 @@ Controls (right to left): tap the left side to go forward, the right side to go 
 - `scripts/chat-export.mjs`: reads the claude.ai export (zip, folder, or `conversations.json`) into the same shape.
 - `scripts/common.mjs`: the scoring rules both readers share (genres, receipts, word counts).
 - `assets/template.html`: the story player, music engine, and share card, in Egyptian Arabic and right to left. The data and the community plate are inlined into it, so the output is one self-contained HTML file.
+- `assets/fonts/`: Alexandria and JetBrains Mono (SIL OFL), inlined into the page so it needs no network.
 - `assets/community-logo.png`, `assets/favicon.png`: the Claude Community Egypt plate for the "Presented by" footer. Use it exactly as provided: never recolor, redraw, crop or add effects. Never add the standalone Claude logo or the company name to this project.
 - Arabic prompts: `scripts/common.mjs` scores Egyptian and standard Arabic receipts and genres alongside the English ones.
 
 ## Estimates
 
 - Hours are wall-clock time with Claude actively working or being prompted, with gaps over 10 minutes cut. Parallel sessions and chats are counted once, and the "Claude logged X hours" line shows the summed total.
-- Value uses Anthropic list prices per model on Claude Code token counts. Chats add nothing to it, since the export has no token counts. It isn't what a subscriber paid, and the slide says so.
-- The top percent comes from a log-normal fit to Anthropic's published Claude Code figure (about $13 per active day on average, under $30 for 90% of users). It's an estimate, and the slide footnote says that too.
+- Value uses Anthropic list prices per model on Claude Code token counts, with long-context (Haiku 5.5 over 100k tokens) and 1-hour cache-write rates applied per request. Chats add nothing to it, since the export has no token counts. It isn't what a subscriber paid, and the slide says so.
+- The top percent comes from a log-normal fit to Anthropic's published Claude Code figure (about $13 per developer per active day across enterprise deployments, under $30 for 90% of users). It's an estimate, and the slide footnote and the card both say so.
 - The claude.ai export format isn't published. The reader accepts both message shapes seen so far (a `text` field and `content` blocks). If a real export reads as zero chats, check its `conversations.json` against `chat-export.mjs`.

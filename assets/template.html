@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>سنتك مع Claude | Claude Wrapped مصر</title>
 <link rel="icon" href="__FAVICON__">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Fonts are inlined by wrapped.mjs (assets/fonts, SIL OFL), so the page needs no network at all. -->
+<style id="fonts">/*__FONTS__*/</style>
 <style>
 /* Claude Wrapped, Claude Community Egypt edition. Egyptian Arabic, right to left. */
 :root{
@@ -219,7 +218,8 @@ const short = n => { n = n || 0; const a = Math.abs(n);
   if (a >= 1e4) return fmt(n/1e3) + ' ألف';
   return fmt(n); };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const L = s => `<bdi>${esc(s)}</bdi>`; // isolate Latin names (projects, models, skills) inside Arabic lines
+// Isolate names (projects, models, skills) inside Arabic lines. An explicit dir keeps a leading "/" on the right side of a Latin name.
+const L = s => `<bdi dir="${/[؀-ۿ]/.test(String(s ?? '')) ? 'rtl' : 'ltr'}">${esc(s)}</bdi>`;
 // Arabic counting: 1 and 2 have their own words, 3 to 10 take the plural, 11 and up take the singular.
 const cnt = (n, [one, two, few, many]) => { n = Math.round(n || 0); const m = n % 100;
   if (n === 1) return one; if (n === 2) return two; return `${fmt(n)} ${m >= 3 && m <= 10 ? few : many}`; };
@@ -236,7 +236,8 @@ const dt = k => { const [y,m,d] = k.split('-').map(Number); return new Date(y, m
 const dateLong = k => { const d = dt(k); return `${fmt(d.getDate())} ${MONTHS[d.getMonth()]}`; };
 const pct = x => { const p = x*100; return p >= 10 ? fmt(p)+'٪' : p >= 1 ? fmt1(p)+'٪' : 'أقل من ١٪'; };
 const hourLabel = h => `${fmt(h % 12 || 12)} ${h >= 3 && h < 5 ? 'الفجر' : h >= 5 && h < 12 ? 'الصبح' : h >= 12 && h < 15 ? 'الضهر' : h >= 15 && h < 18 ? 'العصر' : 'بالليل'}`;
-const bigSize = (str, max = 46) => Math.min(max, 150 / Math.max(1, String(str).length));
+// Arabic digits run about 0.6em wide and ٦ overhangs its box, so a big number gets about 72cqw at most.
+const bigSize = (str, max = 40) => Math.min(max, 120 / Math.max(1, String(str).length));
 const GENRES = {
   'Building apps & sites': 'بناء تطبيقات ومواقع', 'Fixing bugs': 'تصليح الـ bugs', 'Automation & agents': 'أتمتة وإيجنتس',
   'Writing & content': 'كتابة ومحتوى', 'Data & analysis': 'داتا وتحليل', 'Research & learning': 'بحث وتعلّم',
@@ -266,39 +267,50 @@ const P = {
   night:  {bg:'#1A1240', fg:'#F3EEE3', ac:'#FF7AB8'},
 };
 
-/* The Claude Community Egypt pixel mascot: the same 14 x 8 grid as the community's mascot scenes and site panorama. */
+/* The pixel scarab: an original 14 x 8 character for Claude Community Egypt (a nod to the Egyptian scarab).
+   Front legs take the poses: out, low, up, wave. Not based on any company mascot. */
 function mascotCells(o = {}) {
   const cells = new Map(), put = (r, c, k = 'b') => cells.set(r + ',' + c, k);
-  for (let r = 0; r < 6; r++) for (let c = 2; c < 12; c++) put(r, c);
-  const arm = (side, mode) => {
-    const inner = side < 0 ? 1 : 12, edge = side < 0 ? 0 : 13, out = side < 0 ? -1 : 14;
-    if (mode === 'out') { put(3, inner); put(3, edge); put(4, inner); put(4, edge); }
-    else if (mode === 'low') { put(4, inner); put(4, edge); put(5, inner); put(5, edge); }
-    else if (mode === 'up') { put(3, inner); put(2, inner); put(2, edge); put(1, edge); put(0, edge); put(-1, edge); }
-    else if (mode === 'wave') { put(3, inner); put(2, inner); put(2, edge); put(1, edge); put(0, out); put(-1, out); }
+  const both = (r, c, k) => { put(r, c, k); put(r, 13 - c, k); };
+  both(-1, 4);                                                // antenna tips
+  for (let c = 5; c <= 8; c++) put(0, c);                     // head
+  for (let c = 4; c <= 9; c++) put(1, c);                     // thorax, where the eyes sit
+  for (let r = 2; r <= 5; r++) for (let c = 3; c <= 10; c++) put(r, c); // wing case
+  for (let c = 4; c <= 9; c++) put(6, c);
+  both(3, 2); both(4, 1);                                     // middle legs
+  both(6, 3); both(7, 2);                                     // back legs, feet on row 7
+  const leg = (mirror, mode) => {
+    const P = { out: [[1, 3], [1, 2], [0, 1]], low: [[1, 3], [2, 2], [2, 1]], up: [[1, 3], [0, 2], [-1, 2]], wave: [[1, 3], [0, 2], [-1, 1], [-1, 0]] }[mode] || [];
+    for (const [r, c] of P) put(r, mirror ? 13 - c : c);
   };
-  arm(-1, o.armL || 'out'); arm(1, o.armR || 'out');
-  for (const [r, c] of [[6, 2], [6, 4], [6, 9], [6, 11], [7, 2], [7, 4], [7, 9], [7, 11]]) put(r, c);
+  leg(false, o.armL || 'out'); leg(true, o.armR || 'out');
   const e = o.eyes || 'open';
-  if (e === 'happy') { put(2, 4, 'h'); put(2, 9, 'h'); }
-  else { const dr = e === 'up' ? -1 : 0; put(2 + dr, 4, 'e'); put(2 + dr, 9, 'e'); }
+  both(1, 5, e === 'happy' ? 'h' : e === 'up' ? 'u' : 'e');
   return cells;
 }
+// The shell seam and the line between head and wings, in cell units.
+const SCARAB_LINES = [[6.88, 2.1, .24, 4.6], [3, 1.9, 8, .2]];
 function mascotSVG(o = {}) {
   let out = '', body = '';
+  const col = o.color || '#D97757', eye = col === '#141413' ? '#FAF9F5' : '#141413';
   for (const [k, kind] of mascotCells(o)) { const [r, c] = k.split(',').map(Number);
     out += `<rect x="${c - .2}" y="${r - .2}" width="1.4" height="1.4" fill="#FAF9F5"/>`;
-    const col = o.color || '#D97757', eye = col === '#141413' ? '#FAF9F5' : '#141413';
     body += `<rect x="${c - .03}" y="${r - .03}" width="1.06" height="1.06" fill="${kind === 'e' ? eye : col}"/>`;
-    if (kind === 'h') body += `<rect x="${c}" y="${r + .4}" width="1" height=".32" fill="${eye}"/>`; }
+    if (kind === 'h') body += `<rect x="${c}" y="${r + .4}" width="1" height=".32" fill="${eye}"/>`;
+    if (kind === 'u') body += `<rect x="${c}" y="${r}" width="1" height=".5" fill="${eye}"/>`; }
+  const lines = SCARAB_LINES.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${eye}" opacity=".55"/>`).join('');
   const lap = o.laptop ? '<rect x="3.6" y="4.1" width="6.8" height="4.2" rx=".55" fill="#FAF9F5"/><rect x="3.8" y="4.3" width="6.4" height="3.8" rx=".45" fill="#141413"/><rect x="6.75" y="5.95" width=".5" height=".5" fill="#D97757"/>' : '';
-  return `<svg viewBox="-1.5 -1.5 17 10">${out}${body}${lap}</svg>`;
+  return `<svg viewBox="-1.5 -1.5 17 10">${out}${body}${lines}${lap}</svg>`;
 }
 function drawMascotCtx(x, left, feetY, px, o = {}) {
   const cells = mascotCells(o), top = feetY - 8 * px, e = px * .2, at = k => k.split(',').map(Number);
   x.fillStyle = '#FAF9F5'; for (const k of cells.keys()) { const [r, c] = at(k); x.fillRect(left + c * px - e, top + r * px - e, px + 2 * e, px + 2 * e); }
   for (const [k, kind] of cells) { const [r, c] = at(k); x.fillStyle = kind === 'e' ? '#141413' : '#D97757'; x.fillRect(left + c * px - .5, top + r * px - .5, px + 1, px + 1);
-    if (kind === 'h') { x.fillStyle = '#141413'; x.fillRect(left + c * px, top + r * px + px * .4, px, px * .32); } }
+    if (kind === 'h') { x.fillStyle = '#141413'; x.fillRect(left + c * px, top + r * px + px * .4, px, px * .32); }
+    if (kind === 'u') { x.fillStyle = '#141413'; x.fillRect(left + c * px, top + r * px, px, px * .5); } }
+  x.save(); x.globalAlpha = .55; x.fillStyle = '#141413';
+  for (const [cx, cy, w, h] of SCARAB_LINES) x.fillRect(left + cx * px, top + cy * px, w * px, h * px);
+  x.restore();
 }
 
 /* decorative shapes: cut-paper feel, never logos */
@@ -406,7 +418,7 @@ const useMin = hours < 2, timeN = useMin ? Math.max(1, T.minutes || Math.round(h
 add({ id: 'cover', theme: 'cream', dur: 0, energy: 0, html: () => `
   <svg class="ring" viewBox="0 0 200 200"><defs><path id="cp" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
   <text fill="${P.cream.ac}"><textPath href="#cp">CLAUDE WRAPPED ${YEAR} · CLAUDE COMMUNITY EGYPT · CLAUDE WRAPPED ${YEAR} · EGYPT ·</textPath></text></svg>
-  ${shapes([{k:'mascot',x:62,y:60,w:30,m:{armR:'wave',eyes:'happy'}},{k:'circle',x:72,y:3,w:32,c:'#6C4BFF',t:12}])}
+  ${shapes([{k:'mascot',x:62,y:60,w:30,m:{armR:'wave',eyes:'happy'}},{k:'circle',x:74,y:10,w:26,c:'#6C4BFF',t:12}])}
   <div class="content">
     <div class="kicker a" style="--d:.1s">${firstName ? L(firstName) + '، عاملينلك حاجة' : 'عاملينلك حاجة'}</div>
     <div class="h1 a mt2" style="--d:.2s;font-size:15cqw;line-height:1.12">سنتك<br><span style="white-space:nowrap">مع <bdi>Claude</bdi></span><br>في ${Y}</div>
@@ -437,7 +449,7 @@ if (D.firstPrompt) {
       <div class="h2 a mt2" style="--d:.2s">أول رسالة بعتها في ${Y} كانت يوم ${dateLong(fp.date)}${D.coverage && D.coverage.partial ? ' (أقدم حاجة متسجلة على الجهاز)' : ''}:</div>
       <div class="term a mt3" style="--d:.6s"><div class="top"><i></i><i></i><i></i></div><pre dir="${isAr ? 'rtl' : 'ltr'}" class="${isAr ? 'ar' : ''}"><span style="color:#E2653A">&gt; </span><span id="typed" data-full="${esc(fp.text.length > 150 ? fp.text.slice(0, 147) + '...' : fp.text)}"></span><span class="cur"></span></pre></div>
       <div class="spacer"></div>
-      <div class="body a" style="--d:1.2s">${fp.project ? 'في مشروع <b>' + L(fp.project) + '</b>. ' : ''}كل اللي جه بعد كده بدأ من السطر ده.</div>
+      <div class="body a" style="--d:1.2s">${fp.source === 'chat' ? 'في تطبيق <bdi>Claude</bdi>. ' : fp.project ? 'في مشروع <b>' + L(fp.project) + '</b>. ' : ''}كل اللي جه بعد كده بدأ من السطر ده.</div>
     </div>`,
     enter(el) { const s = fp.text.length > 150 ? fp.text.slice(0, 147) + '...' : fp.text; const out = el.querySelector('#typed'); out.textContent = ''; let i = 0; clearInterval(this._t);
       setTimeout(() => { this._t = setInterval(() => { out.textContent = s.slice(0, ++i); if (i >= s.length) clearInterval(this._t); }, Math.max(18, Math.min(70, 1800 / s.length))); }, 900); } });
@@ -530,7 +542,7 @@ if (topModel) {
   const others = D.models.slice(1, 5);
   const maxShare = D.models[0].share || 1;
   add({ id: 'model', theme: 'sun', dur: 9000, energy: 4, cue: 'impact', html: () => `
-    ${shapes([{k:'star',x:46,y:4,w:66,c:'#FFFFFF',t:26,r:120,o:.55},{k:'circle',x:-16,y:44,w:34,c:'#6C4BFF'}])}
+    ${shapes([{k:'star',x:46,y:4,w:66,c:'#FFFFFF',t:26,r:120,o:.55},{k:'circle',x:82,y:56,w:26,c:'#6C4BFF'}])}
     <div class="content">
       <div class="kicker a" style="--d:.1s">الموديل المفضل</div>
       <div class="big pop latin" style="--d:.25s;font-size:${Math.min(30, 112 / Math.max(3, topModel.name.split(' ').reduce((a, w) => w.length > a.length ? w : a, '').length))}cqw;margin-top:4cqw;line-height:.95;text-align:right">${topModel.name.split(' ').map(esc).join('<br>')}</div>
@@ -583,7 +595,7 @@ if (CH && CH.conversations) {
   if (list.length) {
     const isSkills = (D.skills || []).length > 0;
     add({ id: 'skills', theme: 'forest', dur: 8500, energy: 3, html: () => `
-      ${shapes([{k:'stripes',x:64,y:4,w:40,c:'#FFC53D',o:.7,r:-10},{k:'circle',x:-20,y:80,w:48,c:'#A3F0C4',o:.25}])}
+      ${shapes([{k:'stripes',x:72,y:58,w:26,c:'#FFC53D',o:.5,r:-10},{k:'circle',x:-20,y:80,w:48,c:'#A3F0C4',o:.25}])}
       <div class="content">
         <div class="kicker a" style="--d:.1s">على الريبيت</div>
         <div class="h2 a mt2" style="--d:.2s">${isSkills ? 'الـ <bdi>skills</bdi> اللي استخدمتها أكتر.' : 'الأوامر اللي استخدمتها أكتر.'}</div>
@@ -843,10 +855,10 @@ const Card = (() => {
     else if (CH) col('في تطبيق Claude', [cnt(CH.conversations, W.chat), `${fmt(CH.artifacts)} artifact`, `${fmt(CH.projects)} project`], 520);
     // stats grid
     const stats = [[fmt(timeN), `${noun(timeN, timeW)} مع Claude`], [fmt(T.prompts), `${noun(T.prompts, W.prompt)} بعتها`], [fmt(T.activeDays), `${noun(T.activeDays, W.day)} شغل`],
-      D.value?.topPct != null ? [`حوالي أعلى ${D.value.topPct < 1 ? fmt1(D.value.topPct) : fmt(D.value.topPct)}٪`, 'من مستخدمي Claude Code'] : T.tokens ? [short(T.tokens), 'token'] : [fmt(T.chats || T.sessions), CH ? 'محادثة' : 'جلسة']];
+      D.value?.topPct != null ? [`أعلى ${D.value.topPct < 1 ? fmt1(D.value.topPct) : fmt(D.value.topPct)}٪`, 'من مستخدمي Claude Code (تقدير)'] : T.tokens ? [short(T.tokens), 'token'] : [fmt(T.chats || T.sessions), CH ? 'محادثة' : 'جلسة']];
     stats.forEach(([v, l], i) => { const sx = 1000 - (i % 2) * 480, sy = 1150 + Math.floor(i / 2) * 230;
       x.fillStyle = th.fg; x.globalAlpha = .12; roundRect(x, sx - 440, sy - 10, 450, 200, 30); x.fill(); x.globalAlpha = 1;
-      const vs = fit(v, 390, 92, 44); text(v, sx - 24, sy + 104, F(900, vs)); text(l, sx - 24, sy + 160, F(700, 28)); });
+      const vs = fit(v, 390, 92, 44); text(v, sx - 24, sy + 104, F(900, vs)); const lsz = fit(l, 400, 28, 20, 700); text(l, sx - 24, sy + 160, F(700, lsz)); });
     // top genre line
     const g = (D.useCases || []).find(u => u.name !== 'Everything else');
     text('أكتر حاجة عملتها', 1000, 1660, F(700, 30)); text(ell(g ? genre(g.name) : 'بناء', 920, F(900, 54)), 1000, 1728, F(900, 54));
@@ -908,21 +920,15 @@ function saveFile(url, name) { const a = document.createElement('a'); a.href = u
 // Renders any slide, in its finished state, to a 1080x1920 story image (HTML in SVG foreignObject, fonts embedded).
 const Snap = (() => {
   let fontCss = null;
-  const PAGE = document.querySelector('head style').textContent;
+  const PAGE = document.querySelector('head style:not(#fonts)').textContent;
   const CAP = `.cap{position:relative;width:1080px;height:1920px;container-type:size;overflow:hidden;direction:rtl;font-family:var(--display)}
 .cap .slide{opacity:1;transition:none}
 .cap *,.cap *::before,.cap *::after{animation-delay:-30s!important;animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}
 .cap .cap-hide,.cap .priv{display:none!important}`;
-  const dataUrl = b => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); });
   async function fonts() {
     if (fontCss !== null) return fontCss;
-    try {
-      const link = document.querySelector('link[rel="stylesheet"][href*="fonts.googleapis"]');
-      const css = (await (await fetch(link.href)).text()).split(/(?=\/\* )/).filter(b => /^\/\* (arabic|latin|latin-ext) \*\//.test(b)).join('');
-      const urls = [...new Set(css.match(/https:[^)'"]+/g) || [])], map = {};
-      await Promise.all(urls.map(async u => { map[u] = await dataUrl(await (await fetch(u)).blob()); }));
-      fontCss = css.replace(/https:[^)'"]+/g, u => map[u] || u);
-    } catch { return ''; }
+    // The fonts are already inlined as data URLs, so the captured image can reuse them as they are.
+    fontCss = document.getElementById('fonts')?.textContent || '';
     return fontCss;
   }
   async function slide(i) {

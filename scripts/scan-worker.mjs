@@ -3,7 +3,7 @@
 import { parentPort, workerData } from 'node:worker_threads';
 import fs from 'node:fs';
 import path from 'node:path';
-import { GAP_CAP_MS, categorize, dayKey, inc, wordCount, newAgg, scorePrompt, scoreReply } from './common.mjs';
+import { GAP_CAP_MS, LONG_CONTEXT, categorize, dayKey, inc, newAgg, newModelRow, scorePrompt, scoreReply } from './common.mjs';
 
 const { files, year } = workerData;
 
@@ -165,13 +165,19 @@ function handleLine(line, S, isSub, touch) {
     if (first) {
       seenMsgIds.add(id);
       const u = m.usage || {};
-      const mm = (A.models[model] ||= { msgs: 0, input: 0, output: 0, cacheRead: 0, cacheWrite: 0 });
+      const mm = (A.models[model] ||= newModelRow());
+      const inT = u.input_tokens || 0, outT = u.output_tokens || 0, crT = u.cache_read_input_tokens || 0, cwT = u.cache_creation_input_tokens || 0;
+      // 1-hour cache writes bill at 2x input, 5-minute ones at 1.25x. Older logs have no breakdown: treat as 5-minute.
+      const cw1h = Math.min(cwT, u.cache_creation?.ephemeral_1h_input_tokens || 0);
+      // Some models price prompts over 100k tokens higher, so long-context requests are kept apart.
+      const L = inT + crT + cwT > LONG_CONTEXT ? 'L' : '';
       mm.msgs++;
-      mm.input += u.input_tokens || 0;
-      mm.output += u.output_tokens || 0;
-      mm.cacheRead += u.cache_read_input_tokens || 0;
-      mm.cacheWrite += u.cache_creation_input_tokens || 0;
-      const tok = (u.input_tokens || 0) + (u.output_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0);
+      mm['input' + L] += inT;
+      mm['output' + L] += outT;
+      mm['cacheRead' + L] += crT;
+      mm['cacheWrite' + L] += cwT;
+      mm['cacheWrite1h' + L] += cw1h;
+      const tok = inT + outT + crT + cwT;
       S.tokens += tok;
       day(dk).tokens += tok;
       A.webSearches += u.server_tool_use?.web_search_requests || 0;

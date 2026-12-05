@@ -1,0 +1,82 @@
+[
+  {
+    "uuid": "conv-2026-1",
+    "name": "خطة إطلاق التطبيق",
+    "created_at": "2026-04-05T11:00:00.000Z",
+    "chat_messages": [
+      {
+        "sender": "human",
+        "created_at": "2026-04-05T11:00:00.000Z",
+        "text": "اكتبلي خطة سريعة لإطلاق التطبيق لو سمحت",
+        "content": [
+          {
+            "type": "text",
+            "text": "اكتبلي خطة سريعة لإطلاق التطبيق لو سمحت"
+          }
+        ]
+      },
+      {
+        "sender": "assistant",
+        "created_at": "2026-04-05T11:02:00.000Z",
+        "text": "أكيد! دي خطة مختصرة للإطلاق على ٣ مراحل.",
+        "content": [
+          {
+            "type": "text",
+            "text": "أكيد! دي خطة مختصرة للإطلاق على ٣ مراحل."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uuid": "conv-2026-2",
+    "name": "",
+    "created_at": "2026-04-06T12:00:00.000Z",
+    "chat_messages": [
+      {
+        "sender": "human",
+        "created_at": "2026-04-06T12:00:00.000Z",
+        "text": "Explain how local JSONL logs are structured.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Explain how local JSONL logs are structured."
+          }
+        ]
+      },
+      {
+        "sender": "assistant",
+        "created_at": "2026-04-06T12:01:00.000Z",
+        "text": "Each line is an independent JSON object representing a single event.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Each line is an independent JSON object representing a single event."
+          }
+        ]
+      },
+      {
+        "sender": "human",
+        "created_at": "2026-04-06T12:03:00.000Z",
+        "text": "Thanks, that makes sense!",
+        "content": [
+          {
+            "type": "text",
+            "text": "Thanks, that makes sense!"
+          }
+        ]
+      },
+      {
+        "sender": "assistant",
+        "created_at": "2026-04-06T12:04:00.000Z",
+        "text": "Happy to help!",
+        "content": [
+          {
+            "type": "text",
+            "text": "Happy to help!"
+          }
+        ]
+      }
+    ]
+  }
+]

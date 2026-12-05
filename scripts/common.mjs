@@ -1,6 +1,13 @@
 // Claude Wrapped: helpers shared by the Claude Code scanner and the claude.ai chat export reader.
 
 export const GAP_CAP_MS = 10 * 60 * 1000; // idle gaps longer than this do not count as active time
+export const LONG_CONTEXT = 100000; // prompt tokens above which long-context pricing applies (Haiku 5.5)
+
+// Token totals for one model. The L fields hold long-context requests (prompt over LONG_CONTEXT tokens).
+export const newModelRow = () => ({
+  msgs: 0, input: 0, output: 0, cacheRead: 0, cacheWrite: 0, cacheWrite1h: 0,
+  inputL: 0, outputL: 0, cacheReadL: 0, cacheWriteL: 0, cacheWrite1hL: 0,
+});
 
 // Use-case "genres", scored from the first prompts of each session or chat.
 export const CATEGORIES = [

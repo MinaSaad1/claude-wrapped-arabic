@@ -123,7 +123,7 @@ try {
     const dd = (A.days[k] ||= { prompts: 0, msgs: 0, minutes: 0, tokens: 0, sessions: 0, history: true });
     dd.prompts++; A.prompts++; extraPrompts++;
     A.hours[d.getHours()]++; A.weekdays[d.getDay()]++;
-    if (!A.firstPrompt || d.getTime() < A.firstPrompt.ts) A.firstPrompt = { ts: d.getTime(), text: t.replace(/\s+/g, ' ').slice(0, 160), project: o.project ? path.basename(o.project) : null };
+    if (!A.firstPrompt || d.getTime() < A.firstPrompt.ts) A.firstPrompt = { ts: d.getTime(), text: t.replace(/\s+/g, ' ').slice(0, 160), project: o.project ? path.basename(o.project) : null, source: 'code' };
   }
 } catch {}
 try {
@@ -179,13 +179,15 @@ function prettyModel(id) {
   if (m) return { family: m[3], ver: Number(m[1] + '.' + (m[2] || 0)), name: `${cap(m[3])} ${m[1]}${m[2] ? '.' + m[2] : ''}` };
   return { family: 'other', ver: 0, name: id };
 }
-// USD per million tokens: [input, output, cache read]. Cache writes are billed at 1.25x input.
-function price(family, v) {
+// USD per million tokens: [input, output, cache read], from platform.claude.com/docs/en/about-claude/pricing
+// (checked 2026-12-05). Cache writes bill at 1.25x input (5-minute) or 2x input (1-hour).
+// long = a request whose prompt was over 100k tokens; only Haiku 5.5 prices those higher.
+function price(family, v, long = false) {
   switch (family) {
     case 'fable': case 'mythos': return v >= 5.2 ? [8, 40, 0.2] : v >= 5.1 ? [10, 50, 0.25] : [10, 50, 1];
     case 'opus': return v >= 5.5 ? [4, 20, 0.2] : v >= 4.5 ? [5, 25, 0.5] : [15, 75, 1.5];
     case 'sonnet': return v >= 5.5 ? [2, 10, 0.1] : v >= 5 ? [2, 10, 0.2] : [3, 15, 0.3];
-    case 'haiku': return v >= 5.5 ? [0.1, 0.5, 0.01] : v >= 4.5 ? [1, 5, 0.1] : v >= 3.5 ? [0.8, 4, 0.08] : [0.25, 1.25, 0.03];
+    case 'haiku': return v >= 5.5 ? (long ? [0.5, 2.5, 0.05] : [0.1, 0.5, 0.01]) : v >= 4.5 ? [1, 5, 0.1] : v >= 3.5 ? [0.8, 4, 0.08] : [0.25, 1.25, 0.03];
     default: return [3, 15, 0.3];
   }
 }
@@ -193,11 +195,17 @@ const modelRows = {};
 let usd = 0, tokIn = 0, tokOut = 0, tokCR = 0, tokCW = 0;
 for (const [id, m] of Object.entries(A.models)) {
   const pm = prettyModel(id);
-  const [pi, po, pr] = price(pm.family, pm.ver);
-  const cost = (m.input * pi + m.output * po + m.cacheRead * pr + m.cacheWrite * pi * 1.25) / 1e6;
-  usd += cost; tokIn += m.input; tokOut += m.output; tokCR += m.cacheRead; tokCW += m.cacheWrite;
+  let cost = 0, inp = 0, out = 0, cr = 0, cw = 0;
+  for (const L of ['', 'L']) {
+    const [pi, po, pr] = price(pm.family, pm.ver, L === 'L');
+    const i = m['input' + L] || 0, o = m['output' + L] || 0, r = m['cacheRead' + L] || 0, w = m['cacheWrite' + L] || 0;
+    const w1h = Math.min(w, m['cacheWrite1h' + L] || 0);
+    cost += (i * pi + o * po + r * pr + (w - w1h) * pi * 1.25 + w1h * pi * 2) / 1e6;
+    inp += i; out += o; cr += r; cw += w;
+  }
+  usd += cost; tokIn += inp; tokOut += out; tokCR += cr; tokCW += cw;
   const r = (modelRows[pm.name] ||= { name: pm.name, family: pm.family, msgs: 0, tokens: 0, output: 0, usd: 0 });
-  r.msgs += m.msgs; r.tokens += m.input + m.output + m.cacheRead + m.cacheWrite; r.output += m.output; r.usd += cost;
+  r.msgs += m.msgs; r.tokens += inp + out + cr + cw; r.output += out; r.usd += cost;
 }
 const totalMsgs = Object.values(modelRows).reduce((a, r) => a + r.msgs, 0) || 1;
 const models = Object.values(modelRows).sort((a, b) => b.msgs - a.msgs)
@@ -316,11 +324,13 @@ const codeLegend = {
 };
 
 // ---------- name ----------
+// The name goes on the cover and the share card. Use --name, else the first word of the git name.
+// Never the OS account name: it is often a machine handle nobody wants on a public card.
 let name = arg('name', null);
 if (!name || name === true) {
-  try { name = execSync('git config --global user.name', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim().split(/\s+/)[0]; } catch {}
-  if (!name) { try { name = os.userInfo().username; } catch { name = 'You'; } }
-  name = cap(String(name));
+  name = null;
+  try { name = execSync('git config --global user.name', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim().split(/\s+/)[0] || null; } catch {}
+  if (name) name = cap(name);
 }
 
 // ---------- assemble ----------
@@ -363,7 +373,7 @@ const data = {
     sorry: A.sorry || 0, swears: A.swears || 0, pushback: A.pushback || 0, interrupts: A.interrupts || 0, allCaps: A.allCaps || 0,
     questions: A.questions || 0, wow: A.wow || 0,
   },
-  firstPrompt: A.firstPrompt ? { date: dayKey(new Date(A.firstPrompt.ts)), text: A.firstPrompt.text, project: A.firstPrompt.project } : null,
+  firstPrompt: A.firstPrompt ? { date: dayKey(new Date(A.firstPrompt.ts)), text: A.firstPrompt.text, project: A.firstPrompt.project, source: A.firstPrompt.source || 'code' } : null,
   entrypoints: A.entrypoints || {},
   personality: { key: persona.key, name: persona.name, tagline: persona.tagline, desc: persona.desc, colors: persona.colors, runnerUp: runnerUp.name,
     code, legend: code.split('').map(c => ({ letter: c, word: codeLegend[c][0], line: codeLegend[c][1] })),
@@ -379,7 +389,17 @@ const jsonPath = path.join(OUT_DIR, `claude-wrapped-egypt-${YEAR}.json`);
 fs.writeFileSync(jsonPath, JSON.stringify(data, null, 2));
 const tpl = fs.readFileSync(path.join(SKILL, 'assets', 'template.html'), 'utf8');
 const b64 = f => fs.readFileSync(path.join(SKILL, 'assets', f)).toString('base64');
+// Fonts ship with the skill (assets/fonts, SIL OFL) and are inlined, so the page never calls a font server.
+const FONT_FACES = [
+  ['Alexandria', '400 900', 'alexandria-arabic.woff2', 'U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC'],
+  ['Alexandria', '400 900', 'alexandria-latin.woff2', 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD'],
+  ['Alexandria', '400 900', 'alexandria-latin-ext.woff2', 'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF'],
+  ['JetBrains Mono', '500 700', 'jetbrains-mono-latin.woff2', 'U+0000-00FF, U+2000-206F, U+2190-21FF, U+2713'],
+];
+const fontCss = FONT_FACES.map(([family, weight, file, range]) =>
+  `@font-face{font-family:'${family}';font-style:normal;font-weight:${weight};font-display:block;src:url(data:font/woff2;base64,${b64('fonts/' + file)}) format('woff2');unicode-range:${range}}`).join('');
 const html = tpl
+  .replace('/*__FONTS__*/', fontCss)
   .replace('/*__WRAPPED_DATA__*/null', JSON.stringify(data).replace(/</g, '\\u003c'))
   .replaceAll('__COMMUNITY_LOGO__', 'data:image/png;base64,' + b64('community-logo.png'))
   .replaceAll('__FAVICON__', 'data:image/png;base64,' + b64('favicon.png'));
@@ -395,7 +415,8 @@ console.log(htmlPath);
 
 if (OPEN) {
   try {
-    if (process.platform === 'win32') spawn('cmd', ['/c', 'start', '', htmlPath], { detached: true, stdio: 'ignore' }).unref();
+    // explorer.exe takes the path as one argument, so characters like & in it don't reach a shell.
+    if (process.platform === 'win32') spawn('explorer.exe', [htmlPath], { detached: true, stdio: 'ignore' }).unref();
     else if (process.platform === 'darwin') spawn('open', [htmlPath], { detached: true, stdio: 'ignore' }).unref();
     else spawn('xdg-open', [htmlPath], { detached: true, stdio: 'ignore' }).unref();
   } catch {}

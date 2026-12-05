@@ -1,0 +1,21 @@
+name: My claude.ai export read as zero chats / الـ export طلع فاضي
+description: The script read your claude.ai export but found no chats in it.
+labels: [chat-export]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The claude.ai export format isn't published, so it can change. When it reads as zero chats,
+        the script prints the field names it saw. Those names are all we need: never attach the export itself.
+  - type: textarea
+    id: fields
+    attributes:
+      label: The "chat fields" and "message fields" lines the script printed
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: When you downloaded the export
+      placeholder: 2026-12-05

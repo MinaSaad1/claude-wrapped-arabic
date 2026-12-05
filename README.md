@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/hero.jpg" alt="Claude Wrapped مصر slides: cover, hours, top model, personality and the share card" width="100%">
+<img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/hero.jpg" alt="Claude Wrapped مصر slides: cover, hours, top model, personality and the share card" width="100%">
 
 # Claude Wrapped مصر
 
@@ -16,13 +16,15 @@ Your year with Claude, told in Egyptian Arabic, right to left.
 
 اكتب <code dir="ltr">/claude-wrapped-egypt</code> في Claude Code، وهو يحوّل سجل استخدامك اللي على جهازك لحكاية زي Spotify Wrapped: ساعاتك، الموديل المفضل، الـ skills اللي شغلتها، أكبر يوم ليك، وشخصيتك مع Claude. كل ده بموسيقى، وفي الآخر كارت وفيديو تشاركهم ستوري أو بوست.
 
+**ابدأ في دقيقة:** محتاج <code dir="ltr">Claude Code</code> و<code dir="ltr">Node 18</code> أو أحدث. نزّل الـ skill بالأمر اللي تحت في [Install](#install)، وبعدين افتح شات جديد في <code dir="ltr">Claude Code</code> واكتب <code dir="ltr">/claude-wrapped-egypt</code>. كل حاجة بتتعمل على جهازك ومفيش أي بيانات بتخرج منه.
+
 </div>
 
 ## What you get
 
 <table>
 <tr>
-<td width="34%" align="center"><img src="docs/story.gif" width="260" alt="The story playing slide by slide"></td>
+<td width="34%" align="center"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/story.gif" width="260" alt="The story playing slide by slide"></td>
 <td>
 
 - **A story of about 20 slides** in Egyptian Arabic, right to left, with a soundtrack generated live in the browser. Tap to move on, hold to pause.
@@ -42,40 +44,40 @@ Screens from the built-in demo data (`?demo=1`). Slides marked * show private de
 
 <table>
 <tr>
-<td align="center" width="25%"><img src="docs/slides/00-cover.jpg" width="200" alt="The cover"><br><b>الغلاف</b><br><sub>The cover</sub></td>
-<td align="center" width="25%"><img src="docs/slides/01-intro.jpg" width="200" alt="Intro"><br><b>البداية</b><br><sub>Intro</sub></td>
-<td align="center" width="25%"><img src="docs/slides/02-first.jpg" width="200" alt="Your first prompt *"><br><b>أول رسالة</b><br><sub>Your first prompt *</sub></td>
-<td align="center" width="25%"><img src="docs/slides/03-days.jpg" width="200" alt="Your active days"><br><b>أيامك</b><br><sub>Your active days</sub></td>
+<td align="center" width="25%"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/slides/00-cover.jpg" width="200" alt="The cover"><br><b>الغلاف</b><br><sub>The cover</sub></td>
+<td align="center" width="25%"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/slides/01-intro.jpg" width="200" alt="Intro"><br><b>البداية</b><br><sub>Intro</sub></td>
+<td align="center" width="25%"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/slides/02-first.jpg" width="200" alt="Your first prompt *"><br><b>أول رسالة</b><br><sub>Your first prompt *</sub></td>
+<td align="center" width="25%"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/slides/03-days.jpg" width="200" alt="Your active days"><br><b>أيامك</b><br><sub>Your active days</sub></td>
 </tr>
 <tr>
-<td align="center" width="25%"><img src="docs/slides/04-quiz.jpg" width="200" alt="Guess the number"><br><b>لعبة سريعة</b><br><sub>Guess the number</sub></td>
-<td align="center" width="25%"><img src="docs/slides/05-hours.jpg" width="200" alt="Hours with Claude"><br><b>وقتك</b><br><sub>Hours with Claude</sub></td>
-<td align="center" width="25%"><img src="docs/slides/06-words.jpg" width="200" alt="Messages and words"><br><b>رسايلك</b><br><sub>Messages and words</sub></td>
-<td align="center" width="25%"><img src="docs/slides/07-model-tease.jpg" width="200" alt="Drumroll"><br><b>تشويق</b><br><sub>Drumroll</sub></td>
+<td align="center" width="25%"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/slides/04-quiz.jpg" width="200" alt="Guess the number"><br><b>لعبة سريعة</b><br><sub>Guess the number</sub></td>
+<td align="center" width="25%"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/slides/05-hours.jpg" width="200" alt="Hours with Claude"><br><b>وقتك</b><br><sub>Hours with Claude</sub></td>
+<td align="center" width="25%"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/slides/06-words.jpg" width="200" alt="Messages and words"><br><b>رسايلك</b><br><sub>Messages and words</sub></td>
+<td align="center" width="25%"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/slides/07-model-tease.jpg" width="200" alt="Drumroll"><br><b>تشويق</b><br><sub>Drumroll</sub></td>
 </tr>
 <tr>
-<td align="center" width="25%"><img src="docs/slides/08-model.jpg" width="200" alt="Top model"><br><b>الموديل المفضل</b><br><sub>Top model</sub></td>
-<td align="center" width="25%"><img src="docs/slides/09-projects.jpg" width="200" alt="Top projects *"><br><b>مشاريعك</b><br><sub>Top projects *</sub></td>
-<td align="center" width="25%"><img src="docs/slides/10-skills.jpg" width="200" alt="Top skills"><br><b>على الريبيت</b><br><sub>Top skills</sub></td>
-<td align="center" width="25%"><img src="docs/slides/11-tools.jpg" width="200" alt="Tools Claude used"><br><b>أدوات Claude</b><br><sub>Tools Claude used</sub></td>
+<td align="center" width="25%"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/slides/08-model.jpg" width="200" alt="Top model"><br><b>الموديل المفضل</b><br><sub>Top model</sub></td>
+<td align="center" width="25%"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/slides/09-projects.jpg" width="200" alt="Top projects *"><br><b>مشاريعك</b><br><sub>Top projects *</sub></td>
+<td align="center" width="25%"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/slides/10-skills.jpg" width="200" alt="Top skills"><br><b>على الريبيت</b><br><sub>Top skills</sub></td>
+<td align="center" width="25%"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/slides/11-tools.jpg" width="200" alt="Tools Claude used"><br><b>أدوات Claude</b><br><sub>Tools Claude used</sub></td>
 </tr>
 <tr>
-<td align="center" width="25%"><img src="docs/slides/12-usecases.jpg" width="200" alt="What you used it for"><br><b>بتستخدمه في إيه</b><br><sub>What you used it for</sub></td>
-<td align="center" width="25%"><img src="docs/slides/13-langs.jpg" width="200" alt="Languages"><br><b>اللغات</b><br><sub>Languages</sub></td>
-<td align="center" width="25%"><img src="docs/slides/14-clock.jpg" width="200" alt="Your Claude clock"><br><b>مواعيدك</b><br><sub>Your Claude clock</sub></td>
-<td align="center" width="25%"><img src="docs/slides/15-bigday.jpg" width="200" alt="Your biggest day"><br><b>اليوم الكبير</b><br><sub>Your biggest day</sub></td>
+<td align="center" width="25%"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/slides/12-usecases.jpg" width="200" alt="What you used it for"><br><b>بتستخدمه في إيه</b><br><sub>What you used it for</sub></td>
+<td align="center" width="25%"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/slides/13-langs.jpg" width="200" alt="Languages"><br><b>اللغات</b><br><sub>Languages</sub></td>
+<td align="center" width="25%"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/slides/14-clock.jpg" width="200" alt="Your Claude clock"><br><b>مواعيدك</b><br><sub>Your Claude clock</sub></td>
+<td align="center" width="25%"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/slides/15-bigday.jpg" width="200" alt="Your biggest day"><br><b>اليوم الكبير</b><br><sub>Your biggest day</sub></td>
 </tr>
 <tr>
-<td align="center" width="25%"><img src="docs/slides/16-receipts.jpg" width="200" alt="The receipts"><br><b>بالأرقام</b><br><sub>The receipts</sub></td>
-<td align="center" width="25%"><img src="docs/slides/17-value.jpg" width="200" alt="Value at API prices"><br><b>الفاتورة</b><br><sub>Value at API prices</sub></td>
-<td align="center" width="25%"><img src="docs/slides/18-toppct.jpg" width="200" alt="Where you rank"><br><b>إنت فين</b><br><sub>Where you rank</sub></td>
-<td align="center" width="25%"><img src="docs/slides/19-persona-tease.jpg" width="200" alt="Drumroll"><br><b>حاجة أخيرة</b><br><sub>Drumroll</sub></td>
+<td align="center" width="25%"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/slides/16-receipts.jpg" width="200" alt="The receipts"><br><b>بالأرقام</b><br><sub>The receipts</sub></td>
+<td align="center" width="25%"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/slides/17-value.jpg" width="200" alt="Value at API prices"><br><b>الفاتورة</b><br><sub>Value at API prices</sub></td>
+<td align="center" width="25%"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/slides/18-toppct.jpg" width="200" alt="Where you rank"><br><b>إنت فين</b><br><sub>Where you rank</sub></td>
+<td align="center" width="25%"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/slides/19-persona-tease.jpg" width="200" alt="Drumroll"><br><b>حاجة أخيرة</b><br><sub>Drumroll</sub></td>
 </tr>
 <tr>
-<td align="center" width="25%"><img src="docs/slides/20-persona.jpg" width="200" alt="Your personality"><br><b>شخصيتك</b><br><sub>Your personality</sub></td>
-<td align="center" width="25%"><img src="docs/slides/21-community.jpg" width="200" alt="The community"><br><b>مجتمع Claude مصر</b><br><sub>The community</sub></td>
-<td align="center" width="25%"><img src="docs/slides/22-summary.jpg" width="200" alt="Share screen"><br><b>الملخص</b><br><sub>Share screen</sub></td>
-<td align="center" width="25%"><img src="docs/slides/card-terracotta.jpg" width="200" alt="The share card"><br><b>الكارت</b><br><sub>The share card</sub></td>
+<td align="center" width="25%"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/slides/20-persona.jpg" width="200" alt="Your personality"><br><b>شخصيتك</b><br><sub>Your personality</sub></td>
+<td align="center" width="25%"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/slides/21-community.jpg" width="200" alt="The community"><br><b>مجتمع Claude مصر</b><br><sub>The community</sub></td>
+<td align="center" width="25%"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/slides/22-summary.jpg" width="200" alt="Share screen"><br><b>الملخص</b><br><sub>Share screen</sub></td>
+<td align="center" width="25%"><img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/slides/card-terracotta.jpg" width="200" alt="The share card"><br><b>الكارت</b><br><sub>The share card</sub></td>
 </tr>
 </table>
 
@@ -89,7 +91,7 @@ Screens from the built-in demo data (`?demo=1`). Slides marked * show private de
 
 Your first prompt, project names and chat titles never appear in a shared image or the video.
 
-<img src="docs/cards.jpg" alt="The share card in terracotta, violet, dark and pink" width="100%">
+<img src="https://github.com/MinaSaad1/claude-wrapped-egypt/raw/media/docs/cards.jpg" alt="The share card in terracotta, violet, dark and pink" width="100%">
 
 ## Install
 
@@ -98,13 +100,13 @@ You need [Claude Code](https://claude.com/claude-code) and Node 18 or newer (`no
 Windows (PowerShell):
 
 ```powershell
-git clone https://github.com/MinaSaad1/claude-wrapped-egypt "$env:USERPROFILE\.claude\skills\claude-wrapped-egypt"
+git clone --depth 1 https://github.com/MinaSaad1/claude-wrapped-egypt "$env:USERPROFILE\.claude\skills\claude-wrapped-egypt"
 ```
 
 Mac or Linux:
 
 ```bash
-git clone https://github.com/MinaSaad1/claude-wrapped-egypt ~/.claude/skills/claude-wrapped-egypt
+git clone --depth 1 https://github.com/MinaSaad1/claude-wrapped-egypt ~/.claude/skills/claude-wrapped-egypt
 ```
 
 ## Run
@@ -137,7 +139,7 @@ Your Claude app chats live on claude.ai. Export them from Settings > Privacy > E
 
 ## Privacy
 
-Everything runs on your computer and nothing is uploaded. The page itself shows your first prompt of the year, project folder names and your longest chat's title, so screen-record with care. The share card, the slide images and the video leave all of those out.
+Everything runs on your computer and nothing is uploaded. The page makes no network requests at all: the fonts, the community plate and your data are all inside the one HTML file, so it also works offline. The page itself shows your first prompt of the year, project folder names and your longest chat's title, so screen-record with care. The share card, the slide images and the video leave all of those out.
 
 ## A full year next time
 
@@ -147,9 +149,27 @@ Claude Code deletes sessions older than 30 days by default. To keep a whole year
 { "cleanupPeriodDays": 400 }
 ```
 
+## Estimates
+
+- **Hours** are wall-clock time with Claude working or being prompted, with gaps over 10 minutes cut.
+- **The bill** prices your Claude Code tokens at Anthropic's published API rates per model, including long-context and 1-hour cache rates. It is not what a subscriber paid, and the slide says so.
+- **The top percent** compares your daily API-price value with the published Claude Code figure (about $13 per developer per active day across enterprise deployments, under $30 for 90% of users). It is an estimate, and the slide and the card both say so.
+
+## Development
+
+No dependencies. Node 18 or newer.
+
+```bash
+npm test                      # smoke tests on the fixtures in test/
+npm run demo                  # builds preview/claude-wrapped-egypt-<year>.html from your own history
+python tools/render-docs.py   # re-renders the README images from ?demo=1 (needs Playwright and ImageMagick)
+```
+
+The README images live on the `media` branch, so cloning the skill stays small.
+
 ## License
 
-MIT. See [LICENSE](LICENSE). The Claude Community Egypt plate in `assets/community-logo.png` and `assets/favicon.png` is not covered by the license and is used unmodified.
+MIT. See [LICENSE](LICENSE). Built on [nateherkai/claude-wrapped](https://github.com/nateherkai/claude-wrapped) (MIT), rebuilt in Egyptian Arabic and right to left. The Claude Community Egypt plate in `assets/community-logo.png` and `assets/favicon.png` is not covered by the license and is used unmodified. The pixel scarab is original to this project. The Alexandria and JetBrains Mono fonts in `assets/fonts` are under the SIL Open Font License (license files next to them).
 
 ---
 
