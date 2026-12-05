@@ -108,7 +108,7 @@ Screens from the built-in demo data (`?demo=1`). Slides marked * show private de
 |---|---|
 | **Any slide** | Tap the share icon at the top of a slide and it becomes a 1080x1920 story image, ready for an Instagram, WhatsApp or Facebook story. On a phone it opens the share menu; on a computer you can download it or copy it. |
 | **The share card** | One card with your personality, top models and skills, and four headline numbers. Pick one of four colours, download it, and copy the ready caption. |
-| **The whole Wrapped as a video** | One button records every slide plus the card as a vertical video, about a minute long, with the music. Post it as a reel, story, TikTok or LinkedIn video. Chrome and Edge save MP4. |
+| **The whole Wrapped as a video** | One button records every public slide plus the card as a vertical video, about a minute long, with the music. On a computer in Chrome or Edge, it asks to share this tab and records the story as it plays, with every animation. Elsewhere it builds the video from each slide's picture. Post it as a reel, story, TikTok or LinkedIn video. Chrome and Edge save MP4. |
 
 Every shared image, the card and the video carry the Claude Community Egypt plate and claudeegypt.com. Your first prompt, project names and chat titles never appear in a shared image or the video.
 

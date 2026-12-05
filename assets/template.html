@@ -120,6 +120,9 @@ bdi{unicode-bidi:isolate}
 .cfoot img{height:7.4cqw;width:7.4cqw;border-radius:1.6cqw;box-shadow:0 0 0 .5cqw currentColor}
 .cfoot small{display:block;font:600 2.3cqw/1.2 var(--display);opacity:.7;margin-bottom:.5cqw}
 .cfoot .site{margin-inline-start:auto;font:800 3.1cqw/1 var(--display);direction:ltr;opacity:.85}
+.stage.rec{border-radius:0!important;pointer-events:none}
+.stage.rec .chrome .btns,.stage.rec .toast,.stage.rec .sheet{visibility:hidden!important}.stage.rec .priv,.stage.rec .cap-hide{display:none!important}
+.reccard{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:60;opacity:0;transform:translateY(4%);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}.reccard.on{opacity:1;transform:none}
 .presented{display:flex;align-items:center;justify-content:center;gap:2.6cqw;margin-top:3.4cqw;font:700 3cqw/1.2 var(--display)}
 .presented img{height:9cqw;width:9cqw;border-radius:2cqw}
 .presented a{color:inherit;text-decoration:none;opacity:.8}
@@ -948,10 +951,57 @@ async function shareSlide() {
 const Video = (() => {
   const PER = 2.8, FADE = .5;
   const pickMime = () => ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m));
+  const publicSlides = () => S.map((s, i) => ({ s, i })).filter(({ s }) => !s.private && !s.quiz && s.id !== 'summary');
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  // Chrome and Edge on a computer: record the story itself as it plays (every animation, the live music) by capturing
+  // this tab and cropping to the story. Needs one "share this tab" approval. Returns false when not possible.
+  const liveOK = () => !!(navigator.mediaDevices?.getDisplayMedia && window.CropTarget && !matchMedia('(pointer:coarse)').matches);
+  async function live(mime) {
+    let cap;
+    try { cap = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: false, preferCurrentTab: true, selfBrowserSurface: 'include', surfaceSwitching: 'exclude', monitorTypeSurfaces: 'exclude' }); }
+    catch { return false; }
+    const stage = $('#stage'), [track] = cap.getVideoTracks(), stopCap = () => cap.getTracks().forEach(t => t.stop());
+    try { await track.cropTo(await CropTarget.fromElement(stage)); }
+    catch { stopCap(); toast('<b>لازم تختار التاب دي نفسها</b>جرّب تاني واختار "التاب دي" (<bdi>This tab</bdi>).'); return true; }
+    let card; try { card = (await Card.canvas()).toDataURL('image/png'); } catch {}
+    if (Sheet.open) Sheet.close();
+    if (Player.paused) Player.setPaused(false);
+    stage.classList.add('rec');
+    let cancelled = false; const cancel = () => { cancelled = true; };
+    track.addEventListener('ended', cancel); const onKey = e => { if (e.key === 'Escape') cancel(); }; document.addEventListener('keydown', onKey, true);
+    const audio = Music.recStart(), stream = new MediaStream([track, ...(audio ? audio.getAudioTracks() : [])]);
+    const chunks = [], rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8e6 });
+    rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    const stopped = new Promise(r => rec.onstop = r);
+    const list = publicSlides(), back = Player.idx;
+    Player.go(list[0].i); await sleep(700);           // the share bar can resize the page; let it settle on the first slide
+    rec.start(500);
+    for (const { s, i } of list) {
+      if (cancelled) break;
+      if (i !== Player.idx) Player.go(i);
+      await sleep(/tease/.test(s.id) ? 2400 : s.id === 'cover' ? 2600 : s.id === 'receipts' || s.id === 'persona' || s.id === 'days' ? 4200 : 3500);
+    }
+    let img;
+    if (!cancelled && card) { img = document.createElement('img'); img.className = 'reccard'; img.src = card; stage.append(img); Music.setEnergy(1);
+      await sleep(60); img.classList.add('on'); await sleep(4600); }
+    rec.stop(); await stopped; stopCap(); Music.recStop(); Music.setEnergy(1);
+    document.removeEventListener('keydown', onKey, true); stage.classList.remove('rec'); img?.remove(); Player.go(back);
+    if (cancelled) { toast('<b>وقّفنا التسجيل</b>تقدر تبدأ تاني في أي وقت.'); return true; }
+    finish(chunks, mime);
+    return true;
+  }
+
   async function make() {
     const mime = pickMime();
     if (!mime || !HTMLCanvasElement.prototype.captureStream) { toast('<b>المتصفح ده مش بيسجل فيديو</b>افتح الصفحة من <bdi>Chrome</bdi> أو <bdi>Edge</bdi> وجرّب تاني.'); return; }
-    const list = S.map((s, i) => ({ s, i })).filter(({ s }) => !s.private && !s.quiz && s.id !== 'summary');
+    if (liveOK() && await live(mime)) return;
+    return stills(mime);
+  }
+
+  // Everywhere else: each slide's finished picture, with a fade and a slow push, over the live music.
+  async function stills(mime) {
+    const list = publicSlides();
     Sheet.begin(false);
     Sheet.show('<h3>بنجهز الفيديو</h3><p id="vMsg">بنجهز الشرايح...</p><div class="bar2"><i id="vBar"></i></div>');
     const frames = [];
@@ -988,6 +1038,10 @@ const Video = (() => {
       requestAnimationFrame(tick); }; tick(); });
     rec.stop(); await stopped; Music.recStop(); Music.setEnergy(1);
     if (cancelled) return;
+    finish(chunks, mime);
+  }
+
+  function finish(chunks, mime) {
     const ext = mime.includes('mp4') ? 'mp4' : 'webm', blob = new Blob(chunks, { type: mime.split(';')[0] });
     const name = `claude-wrapped-arabic-${YEAR}.${ext}`, url = URL.createObjectURL(blob), file = new File([blob], name, { type: blob.type });
     Sheet.show(`<video class="shot" src="${url}" controls playsinline></video><h3>الفيديو جاهز ✓</h3>
