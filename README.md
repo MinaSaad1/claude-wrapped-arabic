@@ -26,7 +26,7 @@ Your year with Claude, told in Egyptian Arabic, right to left.
 
 <table>
 <tr>
-<td width="34%" align="center"><img src="https://github.com/MinaSaad1/claude-wrapped-arabic/raw/media/docs/story.gif" width="260" alt="The story playing slide by slide"></td>
+<td width="34%" align="center"><img src="https://github.com/MinaSaad1/claude-wrapped-arabic/raw/media/docs/story.gif" width="300" alt="The story playing live, from the cover to the share screen"><br><sub>Recorded live from the demo data</sub></td>
 <td>
 
 - **A story of about 20 slides** in Egyptian Arabic, right to left, with a soundtrack generated live in the browser. Tap to move on, hold to pause.

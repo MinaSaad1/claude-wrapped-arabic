@@ -53,6 +53,7 @@ test('Test A: code history only with --name Test', () => {
     assert.equal(html.includes('__COMMUNITY_LOGO__'), false, 'HTML must not contain literal __COMMUNITY_LOGO__');
     assert.equal(html.includes('__FAVICON__'), false, 'HTML must not contain literal __FAVICON__');
     assert.equal(html.includes('/*__WRAPPED_DATA__*/null'), false, 'HTML must not contain literal /*__WRAPPED_DATA__*/null');
+    for (const old of ['Wrapped مصر', 'Wrapped</bdi> مصر', 'ClaudeWrappedEgypt', 'claude-wrapped-egypt']) assert.equal(html.includes(old), false, `HTML must not contain the old name "${old}"`);
 
     if (fs.existsSync(path.join(ROOT, 'assets', 'fonts'))) {
       assert.equal(html.includes('fonts.googleapis.com'), false, 'HTML must not reference fonts.googleapis.com when local fonts are inlined');
