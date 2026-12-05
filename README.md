@@ -169,7 +169,7 @@ The README images live on the `media` branch, so cloning the skill stays small.
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Built on [nateherkai/claude-wrapped](https://github.com/nateherkai/claude-wrapped) (MIT), rebuilt in Egyptian Arabic and right to left. The Claude Community Egypt plate in `assets/community-logo.png` and `assets/favicon.png` is not covered by the license and is used unmodified. The pixel scarab is original to this project. The Alexandria and JetBrains Mono fonts in `assets/fonts` are under the SIL Open Font License (license files next to them).
+MIT. See [LICENSE](LICENSE). Built on [nateherkai/claude-wrapped](https://github.com/nateherkai/claude-wrapped) (MIT), rebuilt in Egyptian Arabic and right to left. The Claude Community Egypt plate in `assets/community-logo.png` and `assets/favicon.png` is not covered by the license and is used unmodified. The Alexandria and JetBrains Mono fonts in `assets/fonts` are under the SIL Open Font License (license files next to them).
 
 ---
 

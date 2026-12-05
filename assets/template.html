@@ -127,8 +127,6 @@ bdi{unicode-bidi:isolate}
 .toast b{display:block;font-size:4.2cqw;margin-bottom:1.2cqw}
 .toast ol{margin:0;padding-inline-start:5cqw;list-style:arabic-indic}
 .toast .x{all:unset;cursor:pointer;position:absolute;top:2.4cqw;left:3.4cqw;font-size:5cqw;opacity:.6}
-.shape.bob{animation:bob 2.6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-1.4cqw)}}
 .cterm{direction:ltr;align-self:stretch;background:#141413;color:#FAF9F5;border-radius:3.4cqw;padding:3.4cqw 4.4cqw 3.8cqw;font:600 3.5cqw/1.75 var(--mono);box-shadow:0 0 0 .6cqw #FAF9F5}
 .cterm .dots{display:flex;gap:1.4cqw;margin-bottom:1.4cqw}.cterm .dots i{width:1.9cqw;height:1.9cqw;border-radius:50%;background:#55534d}.cterm .dots i:first-child{background:#D97757}
 .cterm .p{color:#D97757}.cterm .ok{color:#8fae6b}.cterm .ar{direction:rtl;text-align:right;font-family:var(--display);font-weight:700}
@@ -267,52 +265,6 @@ const P = {
   night:  {bg:'#1A1240', fg:'#F3EEE3', ac:'#FF7AB8'},
 };
 
-/* The pixel scarab: an original 14 x 8 character for Claude Community Egypt (a nod to the Egyptian scarab).
-   Front legs take the poses: out, low, up, wave. Not based on any company mascot. */
-function mascotCells(o = {}) {
-  const cells = new Map(), put = (r, c, k = 'b') => cells.set(r + ',' + c, k);
-  const both = (r, c, k) => { put(r, c, k); put(r, 13 - c, k); };
-  both(-1, 4);                                                // antenna tips
-  for (let c = 5; c <= 8; c++) put(0, c);                     // head
-  for (let c = 4; c <= 9; c++) put(1, c);                     // thorax, where the eyes sit
-  for (let r = 2; r <= 5; r++) for (let c = 3; c <= 10; c++) put(r, c); // wing case
-  for (let c = 4; c <= 9; c++) put(6, c);
-  both(3, 2); both(4, 1);                                     // middle legs
-  both(6, 3); both(7, 2);                                     // back legs, feet on row 7
-  const leg = (mirror, mode) => {
-    const P = { out: [[1, 3], [1, 2], [0, 1]], low: [[1, 3], [2, 2], [2, 1]], up: [[1, 3], [0, 2], [-1, 2]], wave: [[1, 3], [0, 2], [-1, 1], [-1, 0]] }[mode] || [];
-    for (const [r, c] of P) put(r, mirror ? 13 - c : c);
-  };
-  leg(false, o.armL || 'out'); leg(true, o.armR || 'out');
-  const e = o.eyes || 'open';
-  both(1, 5, e === 'happy' ? 'h' : e === 'up' ? 'u' : 'e');
-  return cells;
-}
-// The shell seam and the line between head and wings, in cell units.
-const SCARAB_LINES = [[6.88, 2.1, .24, 4.6], [3, 1.9, 8, .2]];
-function mascotSVG(o = {}) {
-  let out = '', body = '';
-  const col = o.color || '#D97757', eye = col === '#141413' ? '#FAF9F5' : '#141413';
-  for (const [k, kind] of mascotCells(o)) { const [r, c] = k.split(',').map(Number);
-    out += `<rect x="${c - .2}" y="${r - .2}" width="1.4" height="1.4" fill="#FAF9F5"/>`;
-    body += `<rect x="${c - .03}" y="${r - .03}" width="1.06" height="1.06" fill="${kind === 'e' ? eye : col}"/>`;
-    if (kind === 'h') body += `<rect x="${c}" y="${r + .4}" width="1" height=".32" fill="${eye}"/>`;
-    if (kind === 'u') body += `<rect x="${c}" y="${r}" width="1" height=".5" fill="${eye}"/>`; }
-  const lines = SCARAB_LINES.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${eye}" opacity=".55"/>`).join('');
-  const lap = o.laptop ? '<rect x="3.6" y="4.1" width="6.8" height="4.2" rx=".55" fill="#FAF9F5"/><rect x="3.8" y="4.3" width="6.4" height="3.8" rx=".45" fill="#141413"/><rect x="6.75" y="5.95" width=".5" height=".5" fill="#D97757"/>' : '';
-  return `<svg viewBox="-1.5 -1.5 17 10">${out}${body}${lines}${lap}</svg>`;
-}
-function drawMascotCtx(x, left, feetY, px, o = {}) {
-  const cells = mascotCells(o), top = feetY - 8 * px, e = px * .2, at = k => k.split(',').map(Number);
-  x.fillStyle = '#FAF9F5'; for (const k of cells.keys()) { const [r, c] = at(k); x.fillRect(left + c * px - e, top + r * px - e, px + 2 * e, px + 2 * e); }
-  for (const [k, kind] of cells) { const [r, c] = at(k); x.fillStyle = kind === 'e' ? '#141413' : '#D97757'; x.fillRect(left + c * px - .5, top + r * px - .5, px + 1, px + 1);
-    if (kind === 'h') { x.fillStyle = '#141413'; x.fillRect(left + c * px, top + r * px + px * .4, px, px * .32); }
-    if (kind === 'u') { x.fillStyle = '#141413'; x.fillRect(left + c * px, top + r * px, px, px * .5); } }
-  x.save(); x.globalAlpha = .55; x.fillStyle = '#141413';
-  for (const [cx, cy, w, h] of SCARAB_LINES) x.fillRect(left + cx * px, top + cy * px, w * px, h * px);
-  x.restore();
-}
-
 /* decorative shapes: cut-paper feel, never logos */
 function shapes(list) {
   return `<div class="shapes">${list.map(s => {
@@ -327,10 +279,9 @@ function shapes(list) {
     if (s.k === 'grid') svg = `<svg viewBox="0 0 100 100">${Array.from({length:25},(_,i)=>`<circle cx="${10+(i%5)*20}" cy="${10+Math.floor(i/5)*20}" r="4" fill="${s.c}"/>`).join('')}</svg>`;
     // a simple stepped pyramid, the one Egyptian nod in the shape set
     if (s.k === 'pyramid') svg = `<svg viewBox="0 0 100 100">${[0,1,2,3,4].map(i=>`<rect x="${i*10}" y="${80-i*20}" width="${100-i*20}" height="17" rx="3" fill="${s.c}"/>`).join('')}</svg>`;
-    if (s.k === 'mascot') svg = mascotSVG(s.m || {});
     // dotted halftone, the texture of the community's Egypt scenes
     if (s.k === 'dots') svg = `<svg viewBox="0 0 100 100">${Array.from({length:100},(_,i)=>`<rect x="${(i%10)*10+3}" y="${Math.floor(i/10)*10+3}" width="4" height="4" fill="${s.c}" opacity="${(1 - Math.floor(i/10)/11).toFixed(2)}"/>`).join('')}</svg>`;
-    return `<div class="shape${s.k === 'mascot' ? ' bob' : ''}" style="${st}">${svg}</div>`;
+    return `<div class="shape" style="${st}">${svg}</div>`;
   }).join('')}</div>`;
 }
 
@@ -418,7 +369,7 @@ const useMin = hours < 2, timeN = useMin ? Math.max(1, T.minutes || Math.round(h
 add({ id: 'cover', theme: 'cream', dur: 0, energy: 0, html: () => `
   <svg class="ring" viewBox="0 0 200 200"><defs><path id="cp" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
   <text fill="${P.cream.ac}"><textPath href="#cp">CLAUDE WRAPPED ${YEAR} · CLAUDE COMMUNITY EGYPT · CLAUDE WRAPPED ${YEAR} · EGYPT ·</textPath></text></svg>
-  ${shapes([{k:'mascot',x:62,y:60,w:30,m:{armR:'wave',eyes:'happy'}},{k:'circle',x:74,y:10,w:26,c:'#6C4BFF',t:12}])}
+  ${shapes([{k:'pyramid',x:64,y:60,w:28,c:'#E2653A',t:22,r:3},{k:'circle',x:74,y:10,w:26,c:'#6C4BFF',t:12}])}
   <div class="content">
     <div class="kicker a" style="--d:.1s">${firstName ? L(firstName) + '، عاملينلك حاجة' : 'عاملينلك حاجة'}</div>
     <div class="h1 a mt2" style="--d:.2s;font-size:15cqw;line-height:1.12">سنتك<br><span style="white-space:nowrap">مع <bdi>Claude</bdi></span><br>في ${Y}</div>
@@ -500,7 +451,7 @@ add({ id: 'days', theme: 'lime', dur: 8500, energy: 2, html: () => {
 {
   const matches = Math.floor(hours * 60 / 90);
   add({ id: 'hours', theme: 'pink', dur: 8000, energy: 3, cue: 'impact', html: () => `
-  ${shapes([{k:'circle',x:30,y:26,w:100,c:'#FF9ECB',t:16},{k:'mascot',x:60,y:8,w:36,m:{laptop:true,eyes:'happy',armL:'low',armR:'low'}}])}
+  ${shapes([{k:'circle',x:30,y:26,w:100,c:'#FF9ECB',t:16},{k:'star',x:68,y:8,w:24,c:'#161412',t:26,r:90,o:.9}])}
   <div class="content">
     <div class="kicker a" style="--d:.1s">وقتك مع <bdi>Claude</bdi></div>
     <div class="spacer"></div>
@@ -761,7 +712,7 @@ if (D.value?.topPct != null) {
 {
   const p = D.personality || {};
   add({ id: 'persona-tease', theme: 'night', dur: 4200, energy: 2, cue: 'riser', html: () => `
-    ${shapes([{k:'flower',x:-20,y:56,w:80,c:'#6C4BFF',t:10,o:.7},{k:'flower',x:46,y:-10,w:70,c:'#FF7AB8',t:12,o:.6},{k:'mascot',x:32,y:70,w:36,m:{eyes:'up',armL:'up',armR:'up'}}])}
+    ${shapes([{k:'flower',x:-20,y:56,w:80,c:'#6C4BFF',t:10,o:.7},{k:'flower',x:46,y:-10,w:70,c:'#FF7AB8',t:12,o:.6}])}
     <div class="content" style="justify-content:center">
       <div class="h2 a" style="--d:.1s">حاجة أخيرة.</div>
       <div class="h1 a mt2" style="--d:1.1s">عرفنا شخصيتك مع <bdi>Claude</bdi>.</div>
@@ -783,7 +734,7 @@ if (D.value?.topPct != null) {
 
 // 22. Claude Community Egypt
 add({ id: 'community', theme: 'terra', dur: 7000, energy: 2, html: () => `
-  ${shapes([{k:'pyramid',x:60,y:61,w:30,c:'#141413',t:22,r:3,o:.9},{k:'dots',x:64,y:4,w:30,c:'#141413',o:.45},{k:'mascot',x:10,y:62,w:28,m:{armL:'up',armR:'wave',eyes:'happy',color:'#141413'}}])}
+  ${shapes([{k:'pyramid',x:60,y:61,w:30,c:'#141413',t:22,r:3,o:.9},{k:'dots',x:64,y:4,w:30,c:'#141413',o:.45}])}
   <div class="content">
     <div class="kicker a" style="--d:.1s">قبل ما نختم</div>
     <div class="h1 a mt2" style="--d:.2s">السنة الجاية، متبنيش لوحدك.</div>
@@ -832,7 +783,6 @@ const Card = (() => {
     x.fillStyle = th.bg; x.fillRect(0, 0, 1080, 1920);
     // decorative cut-paper shapes, mirrored to the left for a right-to-left card
     x.fillStyle = th.panel; x.globalAlpha = .9; x.beginPath(); x.arc(100, 170, 230, 0, Math.PI * 2); x.fill(); x.globalAlpha = 1;
-    drawMascotCtx(x, 165 - 7 * 14, 232, 14, { armR: 'wave', eyes: 'happy' });
     // header
     x.fillStyle = th.fg;
     text(`ملخص ${Y} · Claude Wrapped مصر`, 1000, 120, F(700, 32));
