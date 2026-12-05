@@ -52,6 +52,8 @@ Cover, first prompt of the year (typed out), days active as twelve little calend
 
 Slides without data are skipped. A chat-only Wrapped has no model, skills, tools, languages, value, or top-percent slides, because the export doesn't carry that data.
 
+Sharing: the share icon at the top of each slide saves that slide as a story image; the last slide saves the summary card, copies a caption, and records the whole Wrapped as a video with the music (Chrome or Edge give MP4). The private slides are never shared.
+
 Controls (right to left): tap the left side to go forward, the right side to go back, press and hold to pause. On desktop the left arrow, space and Enter go forward, the right arrow goes back, `p` pauses and `m` mutes. `?mute=1` on the URL starts muted. `?demo=1` shows sample data.
 
 ## Privacy

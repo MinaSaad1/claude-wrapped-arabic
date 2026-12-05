@@ -12,7 +12,9 @@ Presented by Claude Community Egypt (claudeegypt.com). An unofficial community p
 - **Understands Arabic prompts.** The scanner now counts Arabic receipts (لو سمحت، شكرًا، غلط، تحفة) and sorts Arabic prompts into the same genres (اكتبلي بوست، عندي ايرور، اشرحلي). The original only read English.
 - **Twelve personalities in Egyptian Arabic**: المعماري، البومة، المدير، اللي بيسلّم، الماراثوني، الصاروخ، and the rest.
 - **New slides and touches**: hours as football matches, a Claude Community Egypt slide before the share card, a stepped-pyramid shape in the cut-paper set, and RTL navigation (tap the right side to go back, the left arrow key to go forward).
-- **Share card** redrawn right to left, with a terracotta theme in the community colour and the community plate in the footer.
+- **Share it like Spotify Wrapped.** Every slide has a share button that turns it into a 1080x1920 story image. The last slide gives you the summary card, a ready caption to copy, and a button that records the whole Wrapped as a vertical video (about a minute, with the music) for Instagram, TikTok, WhatsApp or LinkedIn. The private slides (your first prompt, project names, chat titles) are never shared.
+- **Share card** redrawn right to left, with a terracotta theme in the community colour, the community plate, the unofficial note and #ClaudeWrappedEgypt in the footer.
+- **The community's pixel mascot** shows up on a few slides and on the card, with Claude-style terminal and dotted touches.
 - **Type**: Alexandria, an Egyptian-designed Arabic and Latin typeface, replaces Bricolage Grotesque.
 
 ## Install

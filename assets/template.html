@@ -103,10 +103,10 @@ bdi{unicode-bidi:isolate}
 .tile em{font:500 2.9cqw/1.4 var(--display);font-style:normal;opacity:.75;margin-top:auto}
 /* personality */
 .ltr{display:inline-block;direction:ltr;unicode-bidi:isolate;font-family:var(--mono);font-size:.92em}
-.code{display:flex;gap:2.4cqw;direction:ltr}
+.code{display:flex;gap:2.4cqw}
 .code div{flex:1;border-radius:3.6cqw;padding:3cqw 2cqw;text-align:center;background:rgba(255,255,255,.18);backdrop-filter:blur(6px)}
 .code b{display:block;font-weight:900;font-size:11cqw;line-height:1.05}
-.code small{display:block;font:700 3cqw/1.3 var(--display);margin-top:1cqw}
+.code small{display:block;font:800 4.6cqw/1.3 var(--display)}
 .aura{position:absolute;inset:-20%;filter:blur(14cqw);opacity:.95}
 .aura i{position:absolute;border-radius:50%;animation:drift 9s ease-in-out infinite}
 /* summary */
@@ -116,10 +116,35 @@ bdi{unicode-bidi:isolate}
 .swatches button.on{border-color:#fff;transform:scale(1.15)}
 .actions{display:flex;gap:2.4cqw;position:relative;z-index:35}
 .actions button{all:unset;cursor:pointer;flex:1;text-align:center;padding:3cqw 2cqw;border-radius:99cqw;font-weight:800;font-size:3.9cqw;line-height:1.3;white-space:nowrap;background:#fff;color:var(--ink)}
+.actions button[hidden]{display:none}
 .actions button.ghost{background:transparent;color:#fff;border:.5cqw solid rgba(255,255,255,.6)}
 .presented{display:flex;align-items:center;justify-content:center;gap:2.6cqw;margin-top:3.4cqw;font:700 3cqw/1.2 var(--display)}
 .presented img{height:9cqw;width:9cqw;border-radius:2cqw}
 .presented a{color:inherit;text-decoration:none;opacity:.8}
+.sharehint{text-align:center;font:600 3.3cqw/1.5 var(--display);opacity:.85;margin-top:1.2cqw}
+.sharehint b{color:#FFC53D}
+.replay{all:unset;cursor:pointer;display:block;margin:2.4cqw auto 0;font:700 3.2cqw/1.3 var(--display);opacity:.75;text-decoration:underline;text-underline-offset:.8cqw;position:relative;z-index:35}
+.toast{position:absolute;inset-inline:5cqw;bottom:5cqw;z-index:40;background:#FFF6EA;color:#161412;border-radius:4cqw;padding:4.4cqw 5cqw;font:600 3.5cqw/1.55 var(--display);box-shadow:0 2cqw 6cqw rgba(0,0,0,.45);opacity:0;transform:translateY(4cqw);transition:opacity .3s,transform .3s;pointer-events:none}
+.toast.on{opacity:1;transform:none;pointer-events:auto}
+.toast b{display:block;font-size:4.2cqw;margin-bottom:1.2cqw}
+.toast ol{margin:0;padding-inline-start:5cqw;list-style:arabic-indic}
+.toast .x{all:unset;cursor:pointer;position:absolute;top:2.4cqw;left:3.4cqw;font-size:5cqw;opacity:.6}
+.shape.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-1.4cqw)}}
+.term{direction:ltr;align-self:stretch;background:#141413;color:#FAF9F5;border-radius:3.4cqw;padding:3.4cqw 4.4cqw 3.8cqw;font:600 3.5cqw/1.75 var(--mono);box-shadow:0 0 0 .6cqw #FAF9F5}
+.term .dots{display:flex;gap:1.4cqw;margin-bottom:1.4cqw}.term .dots i{width:1.9cqw;height:1.9cqw;border-radius:50%;background:#55534d}.term .dots i:first-child{background:#D97757}
+.term .p{color:#D97757}.term .ok{color:#8fae6b}.term .ar{direction:rtl;text-align:right;font-family:var(--display);font-weight:700}
+.vidbtn{all:unset;cursor:pointer;display:block;text-align:center;margin-top:2.4cqw;padding:3cqw 2cqw;border-radius:99cqw;font-weight:800;font-size:3.9cqw;line-height:1.3;background:#D97757;color:#141413;position:relative;z-index:35}
+.sheet{position:absolute;inset:0;z-index:70;background:rgba(12,11,10,.98);display:none;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:9cqw 7cqw;color:#FAF9F5;text-align:center}
+.sheet.on{display:flex}
+.sheet .shot{max-height:56cqh;max-width:100%;border-radius:3cqw;box-shadow:0 2cqw 8cqw rgba(0,0,0,.5);background:#222}
+.sheet h3{font:800 5.2cqw/1.3 var(--display)}
+.sheet p{font:500 3.4cqw/1.6 var(--display);opacity:.85;max-width:82cqw}
+.sheet .actions{width:100%}
+.sheet .x{all:unset;cursor:pointer;position:absolute;top:4cqw;left:5cqw;font-size:8cqw;line-height:1;opacity:.75}
+.sheet .bar2{width:70%;height:1.6cqw;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}.sheet .bar2 i{display:block;height:100%;width:0;background:#D97757}
+.stage > .toast{z-index:80}
+button:focus-visible,a:focus-visible{outline:.6cqw solid #FFC53D;outline-offset:.6cqw}
 .unofficial{text-align:center;margin-top:1.6cqw;font:500 2.5cqw/1.4 var(--display);opacity:.5}
 .start{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:3cqw;padding:3.8cqw 8cqw;border-radius:99cqw;background:var(--ink);color:var(--cream);font-weight:900;font-size:5.8cqw;line-height:1.3;position:relative;z-index:35}
 .start svg{width:5cqw;height:5cqw;fill:currentColor;transform:scaleX(-1)}
@@ -154,7 +179,7 @@ bdi{unicode-bidi:isolate}
   <div class="chrome" id="chrome">
     <span id="brandline"><bdi>Claude Wrapped</bdi> مصر</span>
     <span class="btns">
-      <button id="btnPause" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24" id="icoPause"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+      <button id="btnShareSlide" aria-label="شارك الشريحة دي" title="شارك الشريحة دي كصورة"><svg viewBox="0 0 24 24"><path d="M12 2.5l4.5 4.5-1.4 1.4L13 6.3V15h-2V6.3L8.9 8.4 7.5 7 12 2.5zM5 11h3v2H7v7h10v-7h-1v-2h3v11H5z"/></svg></button><button id="btnPause" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24" id="icoPause"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
       <button id="btnSound" aria-label="الصوت"><svg viewBox="0 0 24 24" id="icoSound"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
     </span>
   </div>
@@ -168,7 +193,7 @@ bdi{unicode-bidi:isolate}
 "use strict";
 /* ============================== data ============================== */
 // Sample data for ?demo=1, shaped like the JSON wrapped.mjs writes.
-const DEMO = {"year":2026,"name":"مينا","coverage":{"firstDay":"2026-01-06","lastDay":"2026-11-29","partial":false},"totals":{"sessions":812,"prompts":9431,"replies":61220,"activeHours":688,"claudeHours":1041,"activeDays":214,"longestStreak":41,"streakEnd":"2026-04-19","tokens":21400000000,"output":61000000,"claudeWords":2650000,"promptWords":210000,"linesWritten":420000,"filesTouched":5120,"subagents":1210,"commits":433,"pushes":201,"webSearches":2100,"toolCalls":121000,"projects":37,"versions":44,"medianSessionMin":22},"value":{"usd":18420,"perActiveDay":86.07,"topPct":2},"models":[{"name":"Opus 5.5","msgs":30000,"share":0.58},{"name":"Sonnet 5.5","msgs":12000,"share":0.21},{"name":"Fable 5.2","msgs":6000,"share":0.11},{"name":"Haiku 5.5","msgs":3000,"share":0.06},{"name":"Opus 5","msgs":2000,"share":0.04}],"projects":[{"name":"saas-dashboard","hours":212,"sessions":140,"prompts":2100},{"name":"portfolio-site","hours":96,"sessions":61,"prompts":820},{"name":"n8n-agents","hours":71,"sessions":88,"prompts":760},{"name":"newsletter","hours":40,"sessions":30,"prompts":410},{"name":"scraper","hours":22,"sessions":19,"prompts":160}],"skills":[{"name":"frontend-design","count":212},{"name":"code-review","count":160},{"name":"linkedin-post","count":88},{"name":"pdf","count":41},{"name":"deploy","count":30}],"slash":[],"tools":[{"name":"Bash","count":41000},{"name":"Read","count":33000},{"name":"Edit","count":21000},{"name":"Write","count":9000},{"name":"Grep","count":7000},{"name":"MCP","count":5000}],"mcp":[],"langs":[{"name":"TypeScript","share":0.41},{"name":"Python","share":0.22},{"name":"Markdown","share":0.17},{"name":"CSS","share":0.1},{"name":"SQL","share":0.06},{"name":"Shell","share":0.04}],"useCases":[{"name":"Building apps & sites","share":0.38},{"name":"Fixing bugs","share":0.21},{"name":"Automation & agents","share":0.15},{"name":"Writing & content","share":0.11},{"name":"Data & analysis","share":0.08},{"name":"Research & learning","share":0.07}],"clock":{"hours":[40,22,9,3,1,2,8,40,160,300,410,420,330,380,460,470,420,300,240,260,310,290,180,90],"peakHour":15,"label":"شغّيل العصر"},"weekdays":[300,1700,1900,1800,1750,1500,481],"heat":{},"biggestDay":{"date":"2026-03-14","prompts":312,"hours":13.5,"claudeHours":31.2,"sessions":19},"longestSession":{"project":"saas-dashboard","minutes":512,"date":"2026-02-02","prompts":88},"receipts":{"absolutelyRight":87,"please":342,"thanks":289,"sorry":12,"swears":19,"pushback":140,"interrupts":220,"allCaps":9,"questions":2100,"wow":61},"firstPrompt":{"date":"2026-01-06","text":"اعملي landing page لمجتمع Claude مصر بالعربي","project":"saas-dashboard"},"personality":{"key":"architect","name":"المعماري","tagline":"جيت تبني، وبنيت كتير.","desc":"معظم وقتك مع Claude راح في إنك تعمل حاجات: ملفات جديدة، تعديلات كبيرة، وأنظمة كاملة. إنت بتفكر بالرسم الهندسي وسايب Claude يرص الطوب.","colors":["#FF6B35","#FFD23F"],"runnerUp":"اللي بيسلّم","code":"BDOM","legend":[{"letter":"B","word":"بنّاء"},{"letter":"D","word":"مدير"},{"letter":"O","word":"بومة"},{"letter":"M","word":"ماراثون"}],"traits":[{"label":"بنّاء","value":.72},{"label":"سهران","value":.31},{"label":"مدير","value":.55},{"label":"ماراثوني","value":.4}]}};
+const DEMO = {"year":2026,"name":"مينا","coverage":{"firstDay":"2026-01-06","lastDay":"2026-11-29","partial":false},"totals":{"sessions":812,"prompts":9431,"replies":61220,"activeHours":688,"claudeHours":1041,"activeDays":214,"longestStreak":41,"streakEnd":"2026-04-19","tokens":21400000000,"output":61000000,"claudeWords":2650000,"promptWords":210000,"linesWritten":420000,"filesTouched":5120,"subagents":1210,"commits":433,"pushes":201,"webSearches":2100,"toolCalls":121000,"projects":37,"versions":44,"medianSessionMin":22},"value":{"usd":18420,"perActiveDay":86.07,"topPct":2},"models":[{"name":"Opus 5.5","msgs":30000,"share":0.58},{"name":"Sonnet 5.5","msgs":12000,"share":0.21},{"name":"Fable 5.2","msgs":6000,"share":0.11},{"name":"Haiku 5.5","msgs":3000,"share":0.06},{"name":"Opus 5","msgs":2000,"share":0.04}],"projects":[{"name":"saas-dashboard","hours":212,"sessions":140,"prompts":2100},{"name":"portfolio-site","hours":96,"sessions":61,"prompts":820},{"name":"n8n-agents","hours":71,"sessions":88,"prompts":760},{"name":"newsletter","hours":40,"sessions":30,"prompts":410},{"name":"scraper","hours":22,"sessions":19,"prompts":160}],"skills":[{"name":"frontend-design","count":212},{"name":"code-review","count":160},{"name":"linkedin-post","count":88},{"name":"pdf","count":41},{"name":"deploy","count":30}],"slash":[],"tools":[{"name":"Bash","count":41000},{"name":"Read","count":33000},{"name":"Edit","count":21000},{"name":"Write","count":9000},{"name":"Grep","count":7000},{"name":"MCP","count":5000}],"mcp":[],"langs":[{"name":"TypeScript","share":0.41},{"name":"Python","share":0.22},{"name":"Markdown","share":0.17},{"name":"CSS","share":0.1},{"name":"SQL","share":0.06},{"name":"Shell","share":0.04}],"useCases":[{"name":"Building apps & sites","share":0.38},{"name":"Fixing bugs","share":0.21},{"name":"Automation & agents","share":0.15},{"name":"Writing & content","share":0.11},{"name":"Data & analysis","share":0.08},{"name":"Research & learning","share":0.07}],"clock":{"hours":[40,22,9,3,1,2,8,40,160,300,410,420,330,380,460,470,420,300,240,260,310,290,180,90],"peakHour":15,"label":"الضهر والعصر"},"weekdays":[300,1700,1900,1800,1750,1500,481],"heat":{},"biggestDay":{"date":"2026-03-14","prompts":312,"hours":13.5,"claudeHours":31.2,"sessions":19},"longestSession":{"project":"saas-dashboard","minutes":512,"date":"2026-02-02","prompts":88},"receipts":{"absolutelyRight":87,"please":342,"thanks":289,"sorry":12,"swears":19,"pushback":140,"interrupts":220,"allCaps":9,"questions":2100,"wow":61},"firstPrompt":{"date":"2026-01-06","text":"اعملي landing page لمجتمع Claude مصر بالعربي","project":"saas-dashboard"},"personality":{"key":"architect","name":"المعماري","tagline":"جيت تبني، وبنيت كتير.","desc":"معظم وقتك مع Claude كان في البنا: ملفات جديدة، تعديلات كبيرة، وأنظمة كاملة. إنت بترسم، وClaude بيبني.","colors":["#FF6B35","#FFD23F"],"runnerUp":"ملك التسليم","code":"BDOM","legend":[{"letter":"B","word":"بنّاء"},{"letter":"D","word":"مدير"},{"letter":"O","word":"سهران"},{"letter":"M","word":"ماراثون"}],"traits":[{"label":"بنّاء","value":.72},{"label":"سهران","value":.31},{"label":"مدير","value":.55},{"label":"ماراثوني","value":.4}]}};
 (function fillDemoHeat(){ const d=new Date(2026,0,6); for(let i=0;i<328;i++){ const r=Math.sin(i*1.7)*0.5+0.5; if(r>0.3){ const k=d.toISOString().slice(0,10); DEMO.heat[k]=Math.round(r*60);} d.setDate(d.getDate()+1);} })();
 
 const raw = document.getElementById('wrapped-data').textContent.trim();
@@ -211,17 +236,17 @@ const DAYS = ['الأحد','الاتنين','التلات','الأربع','ال�
 const dt = k => { const [y,m,d] = k.split('-').map(Number); return new Date(y, m-1, d); };
 const dateLong = k => { const d = dt(k); return `${fmt(d.getDate())} ${MONTHS[d.getMonth()]}`; };
 const pct = x => { const p = x*100; return p >= 10 ? fmt(p)+'٪' : p >= 1 ? fmt1(p)+'٪' : 'أقل من ١٪'; };
-const hourLabel = h => `${fmt(h % 12 || 12)} ${h >= 5 && h < 12 ? 'الصبح' : h >= 12 && h < 15 ? 'الضهر' : h >= 15 && h < 18 ? 'العصر' : 'بالليل'}`;
+const hourLabel = h => `${fmt(h % 12 || 12)} ${h >= 3 && h < 5 ? 'الفجر' : h >= 5 && h < 12 ? 'الصبح' : h >= 12 && h < 15 ? 'الضهر' : h >= 15 && h < 18 ? 'العصر' : 'بالليل'}`;
 const bigSize = (str, max = 46) => Math.min(max, 150 / Math.max(1, String(str).length));
 const GENRES = {
-  'Building apps & sites': 'بناء تطبيقات ومواقع', 'Fixing bugs': 'تصليح الـ bugs', 'Automation & agents': 'أتمتة وagents',
+  'Building apps & sites': 'بناء تطبيقات ومواقع', 'Fixing bugs': 'تصليح الـ bugs', 'Automation & agents': 'أتمتة وإيجنتس',
   'Writing & content': 'كتابة ومحتوى', 'Data & analysis': 'داتا وتحليل', 'Research & learning': 'بحث وتعلّم',
   'Design & media': 'تصميم وميديا', 'DevOps & setup': 'سيرفرات وإعدادات', 'Refactoring & cleanup': 'تنظيم الكود',
   'Testing & review': 'اختبار ومراجعة', 'Everything else': 'حاجات تانية',
 };
 const genre = n => GENRES[n] || n;
 const TOOLS = { Bash: 'الترمينال', Read: 'قراية ملفات', Edit: 'تعديل ملفات', MultiEdit: 'تعديلات بالجملة', Write: 'كتابة ملفات', Grep: 'بحث في الكود',
-  Glob: 'تدوير على ملفات', LS: 'تصفح فولدرات', WebSearch: 'بحث على النت', WebFetch: 'فتح صفحات', TodoWrite: 'قايمة مهام', TaskCreate: 'قايمة مهام',
+  Glob: 'البحث عن ملفات', LS: 'تصفح فولدرات', WebSearch: 'بحث على النت', WebFetch: 'فتح صفحات', TodoWrite: 'قايمة مهام', TaskCreate: 'قايمة مهام',
   Task: 'Subagents', Agent: 'Subagents', MCP: 'Connectors', Skill: 'Skills', NotebookEdit: 'Notebooks' };
 const tool = n => TOOLS[n] || n;
 const T = D.totals || {};
@@ -242,6 +267,41 @@ const P = {
   night:  {bg:'#1A1240', fg:'#F3EEE3', ac:'#FF7AB8'},
 };
 
+/* The Claude Community Egypt pixel mascot: the same 14 x 8 grid as the community's mascot scenes and site panorama. */
+function mascotCells(o = {}) {
+  const cells = new Map(), put = (r, c, k = 'b') => cells.set(r + ',' + c, k);
+  for (let r = 0; r < 6; r++) for (let c = 2; c < 12; c++) put(r, c);
+  const arm = (side, mode) => {
+    const inner = side < 0 ? 1 : 12, edge = side < 0 ? 0 : 13, out = side < 0 ? -1 : 14;
+    if (mode === 'out') { put(3, inner); put(3, edge); put(4, inner); put(4, edge); }
+    else if (mode === 'low') { put(4, inner); put(4, edge); put(5, inner); put(5, edge); }
+    else if (mode === 'up') { put(3, inner); put(2, inner); put(2, edge); put(1, edge); put(0, edge); put(-1, edge); }
+    else if (mode === 'wave') { put(3, inner); put(2, inner); put(2, edge); put(1, edge); put(0, out); put(-1, out); }
+  };
+  arm(-1, o.armL || 'out'); arm(1, o.armR || 'out');
+  for (const [r, c] of [[6, 2], [6, 4], [6, 9], [6, 11], [7, 2], [7, 4], [7, 9], [7, 11]]) put(r, c);
+  const e = o.eyes || 'open';
+  if (e === 'happy') { put(2, 4, 'h'); put(2, 9, 'h'); }
+  else { const dr = e === 'up' ? -1 : 0; put(2 + dr, 4, 'e'); put(2 + dr, 9, 'e'); }
+  return cells;
+}
+function mascotSVG(o = {}) {
+  let out = '', body = '';
+  for (const [k, kind] of mascotCells(o)) { const [r, c] = k.split(',').map(Number);
+    out += `<rect x="${c - .2}" y="${r - .2}" width="1.4" height="1.4" fill="#FAF9F5"/>`;
+    const col = o.color || '#D97757', eye = col === '#141413' ? '#FAF9F5' : '#141413';
+    body += `<rect x="${c - .03}" y="${r - .03}" width="1.06" height="1.06" fill="${kind === 'e' ? eye : col}"/>`;
+    if (kind === 'h') body += `<rect x="${c}" y="${r + .4}" width="1" height=".32" fill="${eye}"/>`; }
+  const lap = o.laptop ? '<rect x="3.6" y="4.1" width="6.8" height="4.2" rx=".55" fill="#FAF9F5"/><rect x="3.8" y="4.3" width="6.4" height="3.8" rx=".45" fill="#141413"/><rect x="6.75" y="5.95" width=".5" height=".5" fill="#D97757"/>' : '';
+  return `<svg viewBox="-1.5 -1.5 17 10">${out}${body}${lap}</svg>`;
+}
+function drawMascotCtx(x, left, feetY, px, o = {}) {
+  const cells = mascotCells(o), top = feetY - 8 * px, e = px * .2, at = k => k.split(',').map(Number);
+  x.fillStyle = '#FAF9F5'; for (const k of cells.keys()) { const [r, c] = at(k); x.fillRect(left + c * px - e, top + r * px - e, px + 2 * e, px + 2 * e); }
+  for (const [k, kind] of cells) { const [r, c] = at(k); x.fillStyle = kind === 'e' ? '#141413' : '#D97757'; x.fillRect(left + c * px - .5, top + r * px - .5, px + 1, px + 1);
+    if (kind === 'h') { x.fillStyle = '#141413'; x.fillRect(left + c * px, top + r * px + px * .4, px, px * .32); } }
+}
+
 /* decorative shapes: cut-paper feel, never logos */
 function shapes(list) {
   return `<div class="shapes">${list.map(s => {
@@ -256,13 +316,16 @@ function shapes(list) {
     if (s.k === 'grid') svg = `<svg viewBox="0 0 100 100">${Array.from({length:25},(_,i)=>`<circle cx="${10+(i%5)*20}" cy="${10+Math.floor(i/5)*20}" r="4" fill="${s.c}"/>`).join('')}</svg>`;
     // a simple stepped pyramid, the one Egyptian nod in the shape set
     if (s.k === 'pyramid') svg = `<svg viewBox="0 0 100 100">${[0,1,2,3,4].map(i=>`<rect x="${i*10}" y="${80-i*20}" width="${100-i*20}" height="17" rx="3" fill="${s.c}"/>`).join('')}</svg>`;
-    return `<div class="shape" style="${st}">${svg}</div>`;
+    if (s.k === 'mascot') svg = mascotSVG(s.m || {});
+    // dotted halftone, the texture of the community's Egypt scenes
+    if (s.k === 'dots') svg = `<svg viewBox="0 0 100 100">${Array.from({length:100},(_,i)=>`<rect x="${(i%10)*10+3}" y="${Math.floor(i/10)*10+3}" width="4" height="4" fill="${s.c}" opacity="${(1 - Math.floor(i/10)/11).toFixed(2)}"/>`).join('')}</svg>`;
+    return `<div class="shape${s.k === 'mascot' ? ' bob' : ''}" style="${st}">${svg}</div>`;
   }).join('')}</div>`;
 }
 
 /* ============================== music (all generated live, no samples) ============================== */
 const Music = (() => {
-  let ctx, master, comp, verbIn, delayIn, noise, timer, step = 0, nextT = 0, energy = 0, muted = MUTED_START, started = false;
+  let recDest, recMuted = false, ctx, master, comp, verbIn, delayIn, noise, timer, step = 0, nextT = 0, energy = 0, muted = MUTED_START, started = false;
   const BPM = 112, SPB = 60 / BPM / 4, VOL = 0.5;
   const f = n => 440 * Math.pow(2, (n - 69) / 12);
   const CH = [[53,57,60,64],[52,55,60,62],[50,53,57,60],[50,53,58,62]];
@@ -313,6 +376,14 @@ const Music = (() => {
     toggle() { muted = !muted; if (muted) this.applyVol(); else this.start(); return muted; },
     suspend() { ctx && ctx.suspend(); }, resume() { ctx && started && ctx.resume(); },
     setEnergy(e) { energy = e; },
+    // The video export records the same live mix; when the page is muted, the speakers stay silent while recording.
+    recStart() {
+      if (!started) { if (!init()) return null; started = true; nextT = ctx.currentTime + .08; timer = setInterval(tick, 25); }
+      ctx.resume(); if (!recDest) { recDest = ctx.createMediaStreamDestination(); comp.connect(recDest); }
+      recMuted = muted; if (muted) { try { comp.disconnect(ctx.destination); } catch {} }
+      const t = ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(VOL, t); return recDest.stream;
+    },
+    recStop() { if (!ctx) return; if (recMuted) { try { comp.connect(ctx.destination); } catch {} } this.applyVol(); },
     riser(dur) { if (!ctx) return; const t = ctx.currentTime + .02; const s = noiseSrc(t, dur), bp = ctx.createBiquadFilter(), g = ctx.createGain(); bp.type='bandpass'; bp.Q.value=3; bp.frequency.setValueAtTime(300,t); bp.frequency.exponentialRampToValueAtTime(6000,t+dur); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(.22,t+dur); g.gain.linearRampToValueAtTime(0,t+dur+.05); s.connect(bp); bp.connect(g); g.connect(master);
       for (let k = 0; k < dur / .25; k++) { const tt = t + dur - (k * k * .02 + k * .05); if (tt > t) hat(tt, .6); } },
     impact() { if (!ctx) return; const t = ctx.currentTime + .02; kick(t, 1.3, .8); const s = noiseSrc(t, 2), hp = ctx.createBiquadFilter(), g = ctx.createGain(); hp.type='highpass'; hp.frequency.value=2500; env(g, t, .002, .22, 1.6); s.connect(hp); hp.connect(g); g.connect(master); g.connect(verbIn);
@@ -336,14 +407,14 @@ const useMin = hours < 2, timeN = useMin ? Math.max(1, T.minutes || Math.round(h
 add({ id: 'cover', theme: 'cream', dur: 0, energy: 0, html: () => `
   <svg class="ring" viewBox="0 0 200 200"><defs><path id="cp" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
   <text fill="${P.cream.ac}"><textPath href="#cp">CLAUDE WRAPPED ${YEAR} · CLAUDE COMMUNITY EGYPT · CLAUDE WRAPPED ${YEAR} · EGYPT ·</textPath></text></svg>
-  ${shapes([{k:'flower',x:62,y:68,w:56,c:P.cream.ac,t:18},{k:'circle',x:72,y:3,w:32,c:'#6C4BFF',t:12}])}
+  ${shapes([{k:'mascot',x:62,y:60,w:30,m:{armR:'wave',eyes:'happy'}},{k:'circle',x:72,y:3,w:32,c:'#6C4BFF',t:12}])}
   <div class="content">
-    <div class="kicker a" style="--d:.1s">${firstName ? L(firstName) + '، جهزنالك' : 'جهزنالك'}</div>
+    <div class="kicker a" style="--d:.1s">${firstName ? L(firstName) + '، عاملينلك حاجة' : 'عاملينلك حاجة'}</div>
     <div class="h1 a mt2" style="--d:.2s;font-size:15cqw;line-height:1.12">سنتك<br><span style="white-space:nowrap">مع <bdi>Claude</bdi></span><br>في ${Y}</div>
-    <div class="body a mt3" style="--d:.45s;max-width:74cqw">كل جلسة، كل رسالة، وكل سهرة مع <bdi>Claude</bdi>، متجمعين في حكاية واحدة.</div>
+    <div class="body a mt3" style="--d:.45s;max-width:74cqw">كل جلسة وكل رسالة وكل سهرة مع <bdi>Claude</bdi>، متجمّعين في حكاية واحدة.</div>
     <div class="spacer"></div>
-    <div class="a" style="--d:.7s"><button class="start" id="startBtn"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>يلا بينا</button></div>
-    <div class="small a mt2" style="--d:.9s;max-width:72cqw">شغّل الصوت عشان تعيشها كاملة. اتعملت من تاريخ <bdi>Claude</bdi> على الجهاز ده، ومفيش حاجة بتخرج منه.</div>
+    <div class="a cap-hide" style="--d:.7s"><button class="start" id="startBtn"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>يلا بينا</button></div>
+    <div class="small a mt2 cap-hide" style="--d:.9s;max-width:72cqw">علّي الصوت. الحكاية دي متعملة من سجل <bdi>Claude</bdi> اللي على جهازك، ومفيش أي بيانات بتخرج منه. وفي الآخر هتاخد كارت وفيديو تشاركهم.</div>
     <div class="byline a mt2" style="--d:1.05s"><img src="${LOGO}" alt="Claude Community Egypt"><span>مقدَّم من<br>مجتمع <bdi>Claude</bdi> مصر</span></div>
   </div>` });
 
@@ -351,22 +422,23 @@ add({ id: 'cover', theme: 'cream', dur: 0, energy: 0, html: () => `
 add({ id: 'intro', theme: 'orange', dur: 6000, energy: 1, html: () => `
   ${shapes([{k:'circle',x:58,y:-6,w:70,c:'#FF8E5E',t:16},{k:'pyramid',x:-8,y:72,w:52,c:'#161412',t:20,r:4},{k:'stripes',x:70,y:76,w:30,c:'#FFF6EA',o:.5}])}
   <div class="content" style="justify-content:center">
-    <div class="h1 a" style="--d:.15s">${Y} كانت سنة كبيرة ليك ولـ <bdi>Claude</bdi>.</div>
-    <div class="h3 a mt3" style="--d:1.4s">إنت سألت، و&thinsp;<bdi>Claude</bdi> بنى.<br>يلا نفتكرها مع بعض.</div>
+    <div class="h1 a" style="--d:.15s">${Y} كانت سنة شغل تقيل، <span style="white-space:nowrap">ليك ولـ <bdi>Claude</bdi>.</span></div>
+    <div class="h3 a mt3" style="--d:1.4s">إنت طلبت، و&thinsp;<bdi>Claude</bdi> نفّذ.<br>تعالى نفتكرها سوا.</div>
+    <div class="term a mt3" style="--d:2.2s"><div class="dots"><i></i><i></i><i></i></div><div><span class="p">$</span> claude wrapped --year ${YEAR}</div><div class="ar"><span class="ok">✓</span> سنتك جاهزة. يلا بينا.</div></div>
   </div>` });
 
 // 3. First prompt
 if (D.firstPrompt) {
   const fp = D.firstPrompt;
   const isAr = /[؀-ۿ]/.test(fp.text);
-  add({ id: 'first', theme: 'ink', dur: 8000, energy: 1, html: () => `
+  add({ id: 'first', private: true, theme: 'ink', dur: 8000, energy: 1, html: () => `
     ${shapes([{k:'grid',x:62,y:6,w:36,c:'#C8F43A',o:.5},{k:'half',x:-8,y:80,w:56,c:'#E2653A',t:15}])}
     <div class="content">
       <div class="kicker a" style="--d:.1s">البداية</div>
-      <div class="h2 a mt2" style="--d:.2s">${dateLong(fp.date)}. أول رسالة ليك في ${Y}${D.coverage && D.coverage.partial ? ' (على قد ما تاريخك بيوصل)' : ''}:</div>
+      <div class="h2 a mt2" style="--d:.2s">أول رسالة بعتها في ${Y} كانت يوم ${dateLong(fp.date)}${D.coverage && D.coverage.partial ? ' (أقدم حاجة متسجلة على الجهاز)' : ''}:</div>
       <div class="term a mt3" style="--d:.6s"><div class="top"><i></i><i></i><i></i></div><pre dir="${isAr ? 'rtl' : 'ltr'}" class="${isAr ? 'ar' : ''}"><span style="color:#E2653A">&gt; </span><span id="typed"></span><span class="cur"></span></pre></div>
       <div class="spacer"></div>
-      <div class="body a" style="--d:1.2s">${fp.project ? 'في مشروع <b>' + L(fp.project) + '</b>. ' : ''}كل اللي جه بعد كده بدأ بالسطر ده.</div>
+      <div class="body a" style="--d:1.2s">${fp.project ? 'في مشروع <b>' + L(fp.project) + '</b>. ' : ''}كل اللي جه بعد كده بدأ من السطر ده.</div>
     </div>`,
     enter(el) { const s = fp.text.length > 150 ? fp.text.slice(0, 147) + '...' : fp.text; const out = el.querySelector('#typed'); out.textContent = ''; let i = 0; clearInterval(this._t);
       setTimeout(() => { this._t = setInterval(() => { out.textContent = s.slice(0, ++i); if (i >= s.length) clearInterval(this._t); }, Math.max(18, Math.min(70, 1800 / s.length))); }, 900); } });
@@ -382,11 +454,11 @@ add({ id: 'days', theme: 'lime', dur: 8500, energy: 2, html: () => {
     for (let d = 1; d <= days; d++) { const k = `${YEAR}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`; cells.push(`<i style="background:${col((D.heat || {})[k] || 0)};--d:${(0.5 + m*0.1 + d*0.005).toFixed(3)}s"></i>`); }
     return `<div class="mon"><div class="mn">${mn}</div><div class="cal">${cells.join('')}</div></div>`; }).join('');
   return `<div class="content">
-    <div class="kicker a" style="--d:.1s">الحضور</div>
-    <div class="h1 a mt2" style="--d:.2s">فتحت <bdi>Claude</bdi> في <span style="color:#6C4BFF">${cnt(T.activeDays, W.day)}</span> السنة دي.</div>
+    <div class="kicker a" style="--d:.1s">أيامك مع <bdi>Claude</bdi></div>
+    <div class="h1 a mt2" style="--d:.2s">اشتغلت مع <bdi>Claude</bdi> <span style="color:#6C4BFF">${cnt(T.activeDays, W.day)}</span> السنة دي.</div>
     <div class="months mt3">${months}</div>
     <div class="spacer"></div>
-    ${T.longestStreak > 1 ? `<div class="h3 a" style="--d:2.2s">أطول سلسلة ليك: ${cnt(T.longestStreak, W.day)} ورا بعض${T.streakEnd ? '، خلصت يوم ' + dateLong(T.streakEnd) : ''}.</div>` : ''}
+    ${T.longestStreak > 1 ? `<div class="h3 a" style="--d:2.2s">أطول مرة كمّلت فيها من غير ما تقطع: ${cnt(T.longestStreak, W.day)} ورا بعض${T.streakEnd ? '، خلصت يوم ' + dateLong(T.streakEnd) : ''}.</div>` : ''}
   </div>`; } });
 
 // 5. Quiz (guess first, then reveal)
@@ -409,7 +481,7 @@ add({ id: 'days', theme: 'lime', dur: 8500, energy: 2, html: () => {
     enter(el) { el.querySelectorAll('.opt').forEach(b => { b.classList.remove('right', 'wrong'); b.disabled = false; b.querySelector('.mark').textContent = ''; b.onclick = (e) => {
       e.stopPropagation(); if (el.dataset.done) return; el.dataset.done = 1; const ok = b.dataset.right === 'true';
       el.querySelectorAll('.opt').forEach(x => { if (x.dataset.right === 'true') { x.classList.add('right'); x.querySelector('.mark').textContent = '✓'; } else x.classList.add('wrong'); });
-      el.querySelector('#quizMsg').textContent = ok ? 'بالظبط كده. إنت عارف نفسك كويس.' : 'قريب، بس لأ. ده الرقم الحقيقي.';
+      el.querySelector('#quizMsg').textContent = ok ? 'بالظبط كده. إنت عارف نفسك كويس.' : 'لأ، مش هو. الرقم الصح هو ده.';
       ok ? Music.sparkle() : Music.tap(); Player.resumeAfter(2400); }; }); delete el.dataset.done; el.querySelector('#quizMsg').textContent = ''; } });
 }
 
@@ -417,7 +489,7 @@ add({ id: 'days', theme: 'lime', dur: 8500, energy: 2, html: () => {
 {
   const matches = Math.floor(hours * 60 / 90);
   add({ id: 'hours', theme: 'pink', dur: 8000, energy: 3, cue: 'impact', html: () => `
-  ${shapes([{k:'circle',x:30,y:26,w:100,c:'#FF9ECB',t:16},{k:'star',x:74,y:13,w:20,c:'#161412',r:90}])}
+  ${shapes([{k:'circle',x:30,y:26,w:100,c:'#FF9ECB',t:16},{k:'mascot',x:60,y:8,w:36,m:{laptop:true,eyes:'happy',armL:'low',armR:'low'}}])}
   <div class="content">
     <div class="kicker a" style="--d:.1s">وقتك مع <bdi>Claude</bdi></div>
     <div class="spacer"></div>
@@ -426,8 +498,8 @@ add({ id: 'days', theme: 'lime', dur: 8500, energy: 2, html: () => {
     <div class="h2 a" style="--d:.5s">${noun(timeN, timeW)} مع <bdi>Claude</bdi>.</div>
     <div class="spacer"></div>
     <div class="h3 a" style="--d:1.6s">${hours >= 48 ? 'يعني ' + cnt(Math.round(hours / 24), W.day) + ' كاملين' : hours >= 8 ? 'يعني ' + cnt(Math.round(hours / 8), W.workday) + ' كاملين' : 'بداية حلوة.'}${hours >= 8 ? '.' : ''}</div>
-    ${matches >= 3 ? `<div class="body a mt1" style="--d:2s">أو قد ${cnt(matches, W.match)} كورة من أول صفارة لآخر صفارة.</div>` : ''}
-    ${T.claudeHours > hours * 1.15 ? `<div class="body a mt2" style="--d:2.4s">ولأنك كنت بتشغّل جلسات جنب بعض، <bdi>Claude</bdi> نفسه سجّل <b>${fmt(T.claudeHours)} ساعة</b> شغل عشانك.</div>` : ''}
+    ${matches >= 3 ? `<div class="body a mt1" style="--d:2s">والوقت ده يكفي تتفرج على ${cnt(matches, W.match)} كورة كاملين.</div>` : ''}
+    ${T.claudeHours > hours * 1.15 ? `<div class="body a mt2" style="--d:2.4s">ولأنك كنت بتفتح كذا جلسة في نفس الوقت، <bdi>Claude</bdi> اشتغلك فعليًا <b>${cnt(T.claudeHours, W.hour)}</b>.</div>` : ''}
   </div>` });
 }
 
@@ -439,12 +511,12 @@ add({ id: 'days', theme: 'lime', dur: 8500, energy: 2, html: () => {
   add({ id: 'words', theme: 'sky', dur: 8500, energy: 3, html: () => `
     ${shapes([{k:'circle',x:-14,y:42,w:30,c:'#FFF6EA',o:.55}])}
     <div class="content">
-      <div class="kicker a" style="--d:.1s">الكلام اللي اتقال</div>
+      <div class="kicker a" style="--d:.1s">رسايلك</div>
       <div class="h1 a mt2" style="--d:.2s">بعت <span data-count="${T.prompts}">٠</span> ${noun(T.prompts, W.prompt)}.</div>
       <div class="h2 a mt2" style="--d:1.2s">و&thinsp;<bdi>Claude</bdi> رد عليك بـ ${short(T.claudeWords)} كلمة.</div>
       <div class="spacer"></div>
       <div class="books">${Array.from({ length: nBooks }, (_, i) => `<i style="height:${(nBooks > 18 ? 12 : 18) + (i*37)%(nBooks > 18 ? 8 : 14)}cqw;background:${bookColors[i % bookColors.length]};--d:${(1.8 + i*0.06).toFixed(2)}s"></i>`).join('')}</div>
-      <div class="h3 a mt2" style="--d:2.4s">${novels >= 1 ? `ده تقريبًا قد ${cnt(Math.round(novels), W.novel)}.` : `دي ${fmt(T.claudeWords)} كلمة، مكتوبة ليك مخصوص.`}</div>
+      <div class="h3 a mt2" style="--d:2.4s">${novels >= 1 ? `ده قد ${cnt(Math.round(novels), W.novel)} تقريبًا.` : `دي ${fmt(T.claudeWords)} كلمة، مكتوبة ليك مخصوص.`}</div>
     </div>` });
 }
 
@@ -454,7 +526,7 @@ if (topModel) {
     ${shapes([{k:'ring',x:10,y:30,w:80,c:'#FF7AB8',t:8,o:.6},{k:'ring',x:24,y:38,w:52,c:'#6C4BFF',t:10,o:.8}])}
     <div class="content" style="justify-content:center;text-align:center">
       <div class="h2 a" style="--d:.1s">من كل الموديلات اللي استخدمتها السنة دي،</div>
-      <div class="h2 a mt2" style="--d:1.2s;color:#FF7AB8">واحد بس كان المفضل.</div>
+      <div class="h2 a mt2" style="--d:1.2s;color:#FF7AB8">واحد بس كان المفضل عندك.</div>
     </div>` });
   const others = D.models.slice(1, 5);
   const maxShare = D.models[0].share || 1;
@@ -463,7 +535,7 @@ if (topModel) {
     <div class="content">
       <div class="kicker a" style="--d:.1s">الموديل المفضل</div>
       <div class="big pop latin" style="--d:.25s;font-size:${Math.min(30, 112 / Math.max(3, topModel.name.split(' ').reduce((a, w) => w.length > a.length ? w : a, '').length))}cqw;margin-top:4cqw;line-height:.95;text-align:right">${topModel.name.split(' ').map(esc).join('<br>')}</div>
-      <div class="h3 a mt2" style="--d:.8s">${pct(topModel.share)} من كل اللي <bdi>Claude</bdi> عمله عشانك كان على ${L(topModel.name)}.</div>
+      <div class="h3 a mt2" style="--d:.8s">${pct(topModel.share)} من شغلك مع <bdi>Claude</bdi> كان على ${L(topModel.name)}.</div>
       <div class="spacer"></div>
       ${others.length ? `<div class="kicker a" style="--d:1.4s">باقي التشكيلة</div>
       <div class="rank mt2">${others.map((m, i) => `<div class="barrow a" style="--d:${1.5 + i*.15}s"><span class="lab">${fmt(i+2)}. ${L(m.name)}</span><span class="track" style="background:rgba(22,20,18,.1)"><span class="fill" data-w="${Math.max(4, m.share / maxShare * 100)}" style="background:#161412"></span></span><span class="val">${pct(m.share)}</span></div>`).join('')}</div>` : ''}
@@ -473,11 +545,11 @@ if (topModel) {
 // 10. Top projects
 if ((D.projects || []).length > 1) {
   const [p1, ...rest] = D.projects;
-  add({ id: 'projects', theme: 'cream', dur: 8500, energy: 3, html: () => `
+  add({ id: 'projects', private: true, theme: 'cream', dur: 8500, energy: 3, html: () => `
     ${shapes([{k:'flower',x:66,y:-6,w:44,c:'#E2653A',t:20}])}
     <div class="content">
       <div class="kicker a" style="--d:.1s">أهم مشاريعك</div>
-      <div class="h2 a mt2" style="--d:.2s">الأماكن اللي فضلت ترجعلها.</div>
+      <div class="h2 a mt2" style="--d:.2s">المشاريع اللي فضلت ترجعلها.</div>
       <div class="hero1 a mt3" style="--d:.5s;background:#161412;color:#F3EEE3">
         <div class="disc" style="background:#E2653A;color:#161412">${fmt(1)}</div>
         <div style="min-width:0"><div class="h2 nm" dir="auto" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p1.name)}</div><div class="small" style="opacity:.8">${fmt1(p1.hours)} ساعة · ${cnt(p1.sessions, W.session)}</div></div>
@@ -488,7 +560,7 @@ if ((D.projects || []).length > 1) {
 
 // 10b. The Claude app (only with a claude.ai export)
 if (CH && CH.conversations) {
-  add({ id: 'chat', theme: 'cream', dur: 9000, energy: 3, html: () => `
+  add({ id: 'chat', private: true, theme: 'cream', dur: 9000, energy: 3, html: () => `
     ${shapes([{k:'circle',x:66,y:16,w:42,c:'#6C4BFF',t:18}])}
     <div class="content">
       <div class="kicker a" style="--d:.1s">في تطبيق <bdi>Claude</bdi></div>
@@ -498,8 +570,8 @@ if (CH && CH.conversations) {
       <div class="tiles mt3">
         <div class="tile pop" style="--d:.9s;background:#161412;color:#FFF6EA"><b data-count="${CH.messages}">٠</b><span>رسالة رايحة جاية</span></div>
         ${CH.artifacts ? `<div class="tile pop" style="--d:1.05s;background:#E2653A;color:#161412"><b data-count="${CH.artifacts}">٠</b><span><bdi>artifact</bdi> عملهولك <bdi>Claude</bdi></span></div>` : ''}
-        ${CH.projects ? `<div class="tile pop" style="--d:1.2s;background:#6C4BFF;color:#FFF8EE"><b>${fmt(CH.projects)}</b><span><bdi>project</bdi> جهزته</span></div>` : ''}
-        ${CH.attachments ? `<div class="tile pop" style="--d:1.35s;background:#FFF6EA;color:#161412"><b data-count="${CH.attachments}">٠</b><span>ملف شاركته</span></div>` : ''}
+        ${CH.projects ? `<div class="tile pop" style="--d:1.2s;background:#6C4BFF;color:#FFF8EE"><b>${fmt(CH.projects)}</b><span><bdi>project</bdi> عملته</span></div>` : ''}
+        ${CH.attachments ? `<div class="tile pop" style="--d:1.35s;background:#FFF6EA;color:#161412"><b data-count="${CH.attachments}">٠</b><span>ملف رفعته</span></div>` : ''}
       </div>
       <div class="spacer"></div>
       ${CH.longest ? `<div class="h3 a" style="--d:1.9s">أطول محادثة ليك، "${L(CH.longest.name)}"، وصلت لـ ${cnt(CH.longest.messages, W.prompt)}.</div>` : ''}
@@ -514,11 +586,11 @@ if (CH && CH.conversations) {
     add({ id: 'skills', theme: 'forest', dur: 8500, energy: 3, html: () => `
       ${shapes([{k:'stripes',x:64,y:4,w:40,c:'#FFC53D',o:.7,r:-10},{k:'circle',x:-20,y:80,w:48,c:'#A3F0C4',o:.25}])}
       <div class="content">
-        <div class="kicker a" style="--d:.1s">على التكرار</div>
-        <div class="h2 a mt2" style="--d:.2s">${isSkills ? 'الـ <bdi>skills</bdi> اللي شغلتها أكتر حاجة.' : 'الأوامر اللي شغلتها أكتر حاجة.'}</div>
-        <div class="rank mt3">${list.slice(0, 5).map((s, i) => `<div class="row slideIn" style="--d:${.5 + i*.18}s"><span class="n" style="color:#FFC53D">${fmt(i+1)}</span><span class="t"><b>${L('/' + s.name)}</b><small>اشتغلت ${cnt(s.count, W.time)}</small></span></div>`).join('')}</div>
+        <div class="kicker a" style="--d:.1s">على الريبيت</div>
+        <div class="h2 a mt2" style="--d:.2s">${isSkills ? 'الـ <bdi>skills</bdi> اللي استخدمتها أكتر.' : 'الأوامر اللي استخدمتها أكتر.'}</div>
+        <div class="rank mt3">${list.slice(0, 5).map((s, i) => `<div class="row slideIn" style="--d:${.5 + i*.18}s"><span class="n" style="color:#FFC53D">${fmt(i+1)}</span><span class="t"><b>${L('/' + s.name)}</b><small>استخدمتها ${cnt(s.count, W.time)}</small></span></div>`).join('')}</div>
         <div class="spacer"></div>
-        <div class="h3 a" style="--d:1.8s">${L('/' + list[0].name)} كانت أغنية السنة بتاعتك.</div>
+        <div class="h3 a" style="--d:1.8s">${L('/' + list[0].name)} كانت الأغنية اللي مش بتبطّل تسمعها السنة دي.</div>
       </div>` });
   }
 }
@@ -529,10 +601,10 @@ if ((D.tools || []).length) {
   add({ id: 'tools', theme: 'ink', dur: 8000, energy: 3, html: () => `
     ${shapes([{k:'half',x:66,y:-10,w:46,c:'#6C4BFF',t:14,o:.8}])}
     <div class="content">
-      <div class="kicker a" style="--d:.1s">عِدّة <bdi>Claude</bdi></div>
-      <div class="h2 a mt2" style="--d:.2s">أكتر أداة اشتغلت بيها كانت <span style="color:#C8F43A">${L(tool(tl[0].name))}</span>.</div>
+      <div class="kicker a" style="--d:.1s">أدوات <bdi>Claude</bdi></div>
+      <div class="h2 a mt2" style="--d:.2s">أكتر أداة استخدمها <bdi>Claude</bdi> كانت <span style="color:#C8F43A">${L(tool(tl[0].name))}</span>.</div>
       <div class="big a" style="--d:.5s;font-size:${bigSize(fmt(tl[0].count), 30)}cqw;margin-top:3cqw" data-count="${tl[0].count}">٠</div>
-      <div class="small a" style="--d:.6s">مرة <bdi>Claude</bdi> مد إيده عليها${TOOLS[tl[0].name] ? ' (<bdi>' + esc(tl[0].name) + '</bdi>)' : ''}</div>
+      <div class="small a" style="--d:.6s">مرة استخدمها <bdi>Claude</bdi>${TOOLS[tl[0].name] ? ' (<bdi>' + esc(tl[0].name) + '</bdi>)' : ''}</div>
       <div class="spacer"></div>
       <div class="rank">${tl.map((t, i) => `<div class="barrow a" style="--d:${1 + i*.12}s"><span class="lab">${L(tool(t.name))}</span><span class="track" style="background:rgba(255,255,255,.08)"><span class="fill" data-w="${Math.max(3, t.count / max * 100)}" style="background:${i ? '#F3EEE3' : '#C8F43A'}"></span></span><span class="val">${short(t.count)}</span></div>`).join('')}</div>
     </div>` });
@@ -557,8 +629,8 @@ if ((D.useCases || []).length) {
     if (ok) break; }
   add({ id: 'usecases', theme: 'pink', dur: 8500, energy: 3, html: () => `
     <div class="content">
-      <div class="kicker a" style="--d:.1s">أنواعك المفضلة</div>
-      <div class="h2 a mt2" style="--d:.2s">استخدمت <bdi>Claude</bdi> في ${cnt(D.useCases.length, W.kind)} شغل. وأكتر نوع كان ${esc(genre(top1.name))}.</div>
+      <div class="kicker a" style="--d:.1s">بتستخدمه في إيه</div>
+      <div class="h2 a mt2" style="--d:.2s">استخدمت <bdi>Claude</bdi> في ${uc.length === 1 ? 'نوع شغل واحد' : cnt(uc.length, W.kind) + ' شغل'}، وأكتر حاجة كانت ${esc(genre(top1.name))}.</div>
       <div style="position:relative;width:${Wd}cqw;height:${H}cqw;margin-top:4cqw">${circles.map(c => `<div class="pop" style="--d:${.6 + c.i*.15}s;position:absolute;right:${c.x - c.r}cqw;top:${c.y - c.r}cqw;width:${2*c.r}cqw;height:${2*c.r}cqw;border-radius:50%;background:${cols[c.i]};color:${fg[c.i]};display:grid;place-items:center;text-align:center;padding:1.8cqw"><div><div style="font-weight:900;font-size:${Math.max(3.4, c.r/3.2)}cqw;line-height:1.1">${pct(c.u.share)}</div><div style="font-weight:700;font-size:${Math.max(2.7, c.r/6.6)}cqw;line-height:1.3;margin-top:.6cqw">${esc(genre(c.u.name))}</div></div></div>`).join('')}</div>
     </div>` });
 }
@@ -569,7 +641,7 @@ if ((D.langs || []).length) {
   add({ id: 'langs', theme: 'sky', dur: 7000, energy: 2, html: () => `
     ${shapes([{k:'pyramid',x:68,y:84,w:26,c:'#161412',o:.85,r:3},{k:'star',x:-10,y:-4,w:34,c:'#FFF6EA',r:90}])}
     <div class="content">
-      <div class="kicker a" style="--d:.1s">لغات البرمجة</div>
+      <div class="kicker a" style="--d:.1s">اللغات اللي كتبت بيها</div>
       <div class="h1 a mt2" style="--d:.2s">أكتر لغة اشتغلت بيها كانت ${L(Lg[0].name)}.</div>
       <div class="a mt3" style="--d:.7s;display:flex;height:14cqw;border-radius:4cqw;overflow:hidden">${Lg.map((l, i) => `<div style="flex:${l.share};background:${lc[i]}"></div>`).join('')}</div>
       <div class="rank mt2">${Lg.map((l, i) => `<div class="row slideIn" style="--d:${1 + i*.1}s"><span style="width:5cqw;height:5cqw;border-radius:50%;background:${lc[i]}"></span><span class="t"><b style="font-size:5cqw">${L(l.name)}</b></span><span class="small" style="opacity:1;font-weight:700">${pct(l.share)}</span></div>`).join('')}</div>
@@ -584,11 +656,11 @@ if ((D.langs || []).length) {
     return `<line x1="${50 + r0*Math.cos(a)}" y1="${50 + r0*Math.sin(a)}" x2="${50 + r1*Math.cos(a)}" y2="${50 + r1*Math.sin(a)}" stroke="${h === ph ? '#FF7AB8' : '#F3EEE3'}" stroke-width="3.4" stroke-linecap="round" class="pop" style="--d:${(.6 + h*.04).toFixed(2)}s;transform-origin:50px 50px"/>`; }).join('');
   add({ id: 'clock', theme: 'night', dur: 8000, energy: 2, html: () => `
     <div class="content">
-      <div class="kicker a" style="--d:.1s">ساعة <bdi>Claude</bdi> بتاعتك</div>
-      <div class="h1 a mt2" style="--d:.2s">إنت <span style="color:#FF7AB8">${esc(D.clock?.label || 'بنّاء')}</span>.</div>
+      <div class="kicker a" style="--d:.1s">مواعيدك مع <bdi>Claude</bdi></div>
+      <div class="h1 a mt2" style="--d:.2s">بتشتغل أكتر <span style="color:#FF7AB8">${esc(D.clock?.label || 'الضهر والعصر')}</span>.</div>
       <svg viewBox="0 0 100 100" class="mt2" style="width:76cqw;align-self:center;overflow:visible">${bars}
         <text x="50" y="50" text-anchor="middle" fill="#F3EEE3" style="font:800 6.4px var(--display)">${hourLabel(ph)}</text>
-        <text x="50" y="58" text-anchor="middle" fill="#F3EEE3" opacity=".7" style="font:600 3.4px var(--display)">ساعة الذروة</text>
+        <text x="50" y="58" text-anchor="middle" fill="#F3EEE3" opacity=".7" style="font:600 3.4px var(--display)">أكتر ساعة شغل</text>
         ${[['١٢ ص',50,1.5],['٦ ص',99,51],['١٢ م',50,100.5],['٦ م',1,51]].map(([t,x,y]) => `<text x="${x}" y="${y}" text-anchor="middle" fill="#F3EEE3" opacity=".55" style="font:600 3.2px var(--display)">${t}</text>`).join('')}
       </svg>
       <div class="spacer"></div>
@@ -602,16 +674,16 @@ if (D.biggestDay) {
   const lsTxt = ls && ls.minutes >= 30 ? (ls.minutes >= 120 ? `${cnt(Math.floor(ls.minutes/60), W.hour)}${ls.minutes % 60 ? ' و' + cnt(ls.minutes % 60, W.minute) : ''}` : cnt(ls.minutes, W.minute)) : null;
   add({ id: 'bigday', theme: 'orange', dur: 8500, energy: 3, html: () => `
     <div class="content">
-      <div class="kicker a" style="--d:.1s">أكبر يوم ليك</div>
-      <div class="h1 a mt2" style="--d:.2s">${dateLong(b.date)} كان يوم كبير.</div>
+      <div class="kicker a" style="--d:.1s">اليوم الكبير</div>
+      <div class="h1 a mt2" style="--d:.2s">يوم ${dateLong(b.date)} كان أتقل يوم شغل ليك.</div>
       <div class="tiles mt3">
         <div class="tile pop" style="--d:.7s;background:#161412;color:#FFF6EA"><b data-count="${b.prompts}">٠</b><span>${noun(b.prompts, W.prompt)}</span></div>
         <div class="tile pop" style="--d:.85s;background:#FFF6EA;color:#161412"><b>${fmt(b.sessions)}</b><span>${noun(b.sessions, sessWords)}</span></div>
-        ${b.claudeHours ? `<div class="tile pop" style="--d:1s;background:#FFF6EA;color:#161412"><b>${fmt1(b.claudeHours)}</b><span>ساعة شغل من <bdi>Claude</bdi>${b.hours && b.claudeHours > b.hours * 1.2 ? ' في ' + fmt1(b.hours) + ' ساعة حقيقية' : ''}</span></div>` : ''}
+        ${b.claudeHours ? `<div class="tile pop" style="--d:1s;background:#FFF6EA;color:#161412"><b>${fmt1(b.claudeHours)}</b><span>ساعة شغل من <bdi>Claude</bdi>${b.hours && b.claudeHours > b.hours * 1.2 ? ' في ' + fmt1(b.hours) + ' ساعة بس' : ''}</span></div>` : ''}
         <div class="tile pop" style="--d:1.15s;background:#161412;color:#FFF6EA"><b style="font-size:8.4cqw">${DAYS[dt(b.date).getDay()]}</b><span>${dateLong(b.date)} ${Y}</span></div>
       </div>
       <div class="spacer"></div>
-      ${lsTxt ? `<div class="h3 a" style="--d:1.8s">أطول جلسة ليك كمّلت ${lsTxt}${ls.project ? ' في ' + L(ls.project) : ''}.</div>` : ''}
+      ${lsTxt ? `<div class="h3 a" style="--d:1.8s">أطول جلسة ليك كمّلت ${lsTxt}${ls.project ? '<span class="priv"> في ' + L(ls.project) + '</span>' : ''}.</div>` : ''}
     </div>` });
 }
 
@@ -619,27 +691,27 @@ if (D.biggestDay) {
 {
   const r = D.receipts || {};
   const all = [
-    { v: r.absolutelyRight, l: 'مرة Claude قالك "عندك حق تمامًا"', q: r.absolutelyRight ? (r.absolutelyRight > 50 ? 'وكان يقصدها كل مرة.' : 'لسه بيتعلم.') : 'ولا مرة. Claude كبر السنة دي.', force: true },
-    { v: r.please, l: 'مرة قلت "لو سمحت"', q: r.please ? 'Claude خد باله.' : 'ولا مرة. جريء.', force: true },
-    { v: r.interrupts, l: 'مرة دوست Esc في نص الرد', q: 'عارف إنت عايز إيه.', force: true },
-    { v: r.thanks, l: 'مرة قلت "شكرًا"', q: 'الذوق عمره ما بيقدم.' },
-    { v: r.pushback, l: 'مرة قلت لـ Claude إنه غلطان', q: 'عشان يفضل صاحي.' },
-    { v: r.wow, l: 'مرة Claude خد منك "تحفة" أو "جامد"', q: 'كانت أيام حلوة.' },
-    { v: r.swears, l: 'مرة اتعصبت على Claude', q: 'بتحصل لأجدعها ناس.' },
-    { v: T.commits, l: 'commit طلّعتهم مع Claude', q: 'شغل اتسلّم.' },
+    { v: r.absolutelyRight, l: 'مرة Claude قالك "معاك حق تمامًا"', q: r.absolutelyRight ? (r.absolutelyRight > 50 ? 'وكان يقصدها كل مرة.' : 'قليلة، بس حصلت.') : 'ولا مرة. Claude بطّل مجاملة.', force: true },
+    { v: r.please, l: 'مرة قلت "لو سمحت"', q: r.please ? 'Claude خد باله.' : 'ولا مرة. على طول في الموضوع.', force: true },
+    { v: r.interrupts, l: 'مرة دوست Esc في نص الرد', q: r.interrupts ? 'عارف إنت عايز إيه.' : 'ولا مرة. صبور.', force: true },
+    { v: r.thanks, l: 'مرة قلت "شكرًا"', q: 'أصيل.' },
+    { v: r.pushback, l: 'مرة قلت لـ Claude إنه غلطان', q: 'وكان عندك حق ساعات.' },
+    { v: r.wow, l: 'مرة قلت لـ Claude "تحفة" أو "جامد"', q: 'كانت أيام حلوة.' },
+    { v: r.swears, l: 'مرة اتعصبت على Claude', q: 'بتحصل في أحسن العائلات.' },
+    { v: T.commits, l: 'commit عملتهم مع Claude', q: 'شغل اتسلّم.' },
     { v: T.subagents, l: 'subagent شغّلتهم', q: 'فريقك الصغير.' },
-    { v: T.linesWritten, l: 'سطر كود ونص كتبهم Claude', q: 'سطر سطر.' },
-    { v: r.allCaps, l: 'رسالة كتبتها كلها CAPS', q: 'سمعناك والله.' },
+    { v: T.linesWritten, l: 'سطر كتبهم Claude', q: 'من غير ما يزهق.' },
+    { v: r.allCaps, l: 'رسالة كتبتها كلها بالـ CAPS', q: 'سمعناك والله.' },
   ];
   const forced = all.filter(x => x.force);
   const extra = all.filter(x => !x.force && x.v > 0).sort((a, b) => (b.v > 999 ? 0 : b.v) - (a.v > 999 ? 0 : a.v)).slice(0, 3);
   const tiles = forced.concat(extra).slice(0, 6);
   const tc = [['#161412','#C8F43A'],['#FFF6EA','#161412'],['#E2653A','#161412'],['#FF7AB8','#161412'],['#161412','#FFF6EA'],['#55C6F5','#161412']];
   // Latin words inside the Arabic labels stay readable when isolated.
-  const lab = s => String(s).split(/([A-Za-z]+)/).map((part, i) => i % 2 ? `<bdi>${esc(part)}</bdi>` : esc(part)).join('');
+  const lab = s => String(s).split(/([A-Za-z][A-Za-z' .!]*[A-Za-z!]|[A-Za-z])/).map((part, i) => i % 2 ? `<bdi>${esc(part)}</bdi>` : esc(part)).join('');
   add({ id: 'receipts', theme: 'violet', dur: 10000, energy: 3, html: () => `
     <div class="content">
-      <div class="kicker a" style="--d:.1s">بالدليل</div>
+      <div class="kicker a" style="--d:.1s">بالأرقام</div>
       <div class="h2 a mt2" style="--d:.2s">عدّينا الحاجات الصغيرة كمان.</div>
       <div class="tiles receipts mt2" style="flex:1;grid-auto-rows:1fr;min-height:0">${tiles.map((t, i) => `<div class="tile pop" style="--d:${.5 + i*.22}s;background:${tc[i][0]};color:${tc[i][1]};min-height:0"><b data-count="${t.v || 0}" style="font-size:${(t.v||0) > 99999 ? 6.6 : 8.2}cqw">٠</b><span>${lab(t.l)}</span><em>${lab(t.q)}</em></div>`).join('')}</div>
     </div>` });
@@ -653,7 +725,7 @@ if ((D.value?.usd || 0) > 0) {
       <div class="kicker a" style="--d:.1s">الفاتورة اللي ما دفعتهاش</div>
       <div class="h2 a mt2" style="--d:.2s">بأسعار الـ <bdi>API</bdi>، سنتك مع <bdi>Claude</bdi> كانت تساوي</div>
       <div class="big a" style="--d:.5s;color:#FFC53D;font-size:${bigSize(fmt(D.value.usd) + 'xxx', 21)}cqw;margin-top:3cqw;white-space:nowrap"><span data-count="${D.value.usd}">٠</span> <span style="font-size:.38em">دولار</span></div>
-      <div class="h3 a mt2" style="--d:1.3s">يعني حوالي ${fmt(D.value.perActiveDay)} دولار عن كل يوم ظهرت فيه، على ${short(T.tokens)} <bdi>token</bdi>.</div>
+      <div class="h3 a mt2" style="--d:1.3s">يعني حوالي ${fmt(D.value.perActiveDay)} دولار في كل يوم اشتغلت فيه، على ${short(T.tokens)} <bdi>token</bdi>.</div>
       <div class="spacer"></div>
       <div class="foot a" style="--d:1.8s">تقدير: عدد الـ <bdi>tokens</bdi> بتاعتك مضروب في أسعار الـ <bdi>API</bdi> الرسمية لكل موديل. لو إنت مشترك، ده مش المبلغ اللي دفعته.</div>
     </div>` });
@@ -664,13 +736,13 @@ if (D.value?.topPct != null) {
   const tp = D.value.topPct; const lit = Math.max(1, Math.round(tp * 10));
   add({ id: 'toppct', theme: 'violet', dur: 9000, energy: 4, html: () => `
     <div class="content">
-      <div class="kicker a" style="--d:.1s">إنت فين من الباقيين</div>
-      <div class="h2 a mt2" style="--d:.2s">إنت من أعلى</div>
+      <div class="kicker a" style="--d:.1s">إنت فين وسط الناس</div>
+      <div class="h2 a mt2" style="--d:.2s">إنت في أعلى</div>
       <div class="big pop" style="--d:.4s;color:#C8F43A;font-size:30cqw">${tp < 1 ? fmt1(tp) : fmt(tp)}٪</div>
-      <div class="h2 a" style="--d:.7s">من مستخدمي <bdi>Claude Code</bdi>.</div>
+      <div class="h2 a" style="--d:.7s">من مستخدمي <bdi>Claude Code</bdi> (تقريبًا).</div>
       <div class="dots mt3 a" style="--d:1s">${Array.from({ length: 1000 }, (_, i) => `<i class="${i < lit ? 'me' : ''}"></i>`).reverse().join('')}</div>
       <div class="spacer"></div>
-      <div class="foot a" style="--d:1.6s">تقدير من استخدامك اليومي مقارنة بالأرقام الرسمية المنشورة عن <bdi>Claude Code</bdi> في الشركات (حوالي ١٣ دولار في اليوم في المتوسط، وأقل من ٣٠ دولار لـ ٩٠٪ من المستخدمين). كل نقطة واحد من ألف.</div>
+      <div class="foot a" style="--d:1.6s">تقدير من استخدامك اليومي مقارنة بالأرقام الرسمية المنشورة عن <bdi>Claude Code</bdi> في الشركات (حوالي ١٣ دولار في اليوم في المتوسط، وأقل من ٣٠ دولار لـ ٩٠٪ من المستخدمين). كل نقطة هنا = مستخدم من كل ألف.</div>
     </div>` });
 }
 
@@ -678,7 +750,7 @@ if (D.value?.topPct != null) {
 {
   const p = D.personality || {};
   add({ id: 'persona-tease', theme: 'night', dur: 4200, energy: 2, cue: 'riser', html: () => `
-    ${shapes([{k:'flower',x:-20,y:56,w:80,c:'#6C4BFF',t:10,o:.7},{k:'flower',x:46,y:-10,w:70,c:'#FF7AB8',t:12,o:.6}])}
+    ${shapes([{k:'flower',x:-20,y:56,w:80,c:'#6C4BFF',t:10,o:.7},{k:'flower',x:46,y:-10,w:70,c:'#FF7AB8',t:12,o:.6},{k:'mascot',x:32,y:70,w:36,m:{eyes:'up',armL:'up',armR:'up'}}])}
     <div class="content" style="justify-content:center">
       <div class="h2 a" style="--d:.1s">حاجة أخيرة.</div>
       <div class="h1 a mt2" style="--d:1.1s">عرفنا شخصيتك مع <bdi>Claude</bdi>.</div>
@@ -690,7 +762,7 @@ if (D.value?.topPct != null) {
       <div class="kicker a" style="--d:.1s">شخصيتك مع <bdi>Claude</bdi></div>
       <div class="h1 pop mt2" style="--d:.3s;font-size:${(p.name || '').length > 9 ? 12 : 15}cqw">${esc(p.name || 'البنّاء')}</div>
       <div class="h3 a mt1" style="--d:.8s">${esc(p.tagline || '')}</div>
-      <div class="code mt3">${(p.legend || []).map((l, i) => `<div class="pop" style="--d:${1.2 + i*.15}s"><b>${l.letter}</b><small>${esc(l.word)}</small></div>`).join('')}</div>
+      <div class="code mt3">${(p.legend || []).map((l, i) => `<div class="pop" style="--d:${1.2 + i*.15}s"><small>${esc(l.word)}</small></div>`).join('')}</div>
       <div class="body a mt3" style="--d:1.9s">${esc(p.desc || '').replace(/([A-Za-z][A-Za-z ]*[A-Za-z]|[A-Za-z])/g, '<bdi>$1</bdi>').replace(/و<bdi>/g, 'و&thinsp;<bdi>')}</div>
       <div class="spacer"></div>
       ${(p.traits || []).length ? `<div class="traits">${p.traits.slice(0, 4).map((t, i) => `<div class="trait a" style="--d:${2.1 + i*.15}s"><span>${esc(t.label)}</span><span class="tm"><i style="width:${Math.round(Math.max(.04, Math.min(1, t.value || 0)) * 100)}%"></i></span><span>${fmt(Math.min(1, t.value || 0) * 100)}٪</span></div>`).join('')}</div>` : ''}
@@ -700,13 +772,13 @@ if (D.value?.topPct != null) {
 
 // 22. Claude Community Egypt
 add({ id: 'community', theme: 'terra', dur: 7000, energy: 2, html: () => `
-  ${shapes([{k:'pyramid',x:58,y:57,w:38,c:'#141413',t:22,r:3,o:.9},{k:'circle',x:70,y:-4,w:40,c:'#FAF9F5',o:.35}])}
+  ${shapes([{k:'pyramid',x:60,y:61,w:30,c:'#141413',t:22,r:3,o:.9},{k:'dots',x:64,y:4,w:30,c:'#141413',o:.45},{k:'mascot',x:10,y:62,w:28,m:{armL:'up',armR:'wave',eyes:'happy',color:'#141413'}}])}
   <div class="content">
     <div class="kicker a" style="--d:.1s">قبل ما نختم</div>
-    <div class="h1 a mt2" style="--d:.2s">السنة الجاية، ابني مع ناس زيك.</div>
-    <div class="body a mt2" style="--d:.7s;max-width:78cqw">مجتمع <bdi>Claude</bdi> مصر بيعمل لقاءات وورش وأيام بناء مجانية لأي حد في مصر بيستخدم <bdi>Claude</bdi>، بالعربي والإنجليزي.</div>
+    <div class="h1 a mt2" style="--d:.2s">السنة الجاية، متبنيش لوحدك.</div>
+    <div class="body a mt2" style="--d:.7s;max-width:78cqw">مجتمع <bdi>Claude</bdi> مصر بيعمل لقاءات وورش و&thinsp;<bdi>build days</bdi> ببلاش، لأي حد في مصر بيستخدم <bdi>Claude</bdi>، بالعربي والإنجليزي. شارك ملخصك بهاشتاج <bdi>#ClaudeWrappedEgypt</bdi> عشان نشوف كروتكم.</div>
     <div class="spacer"></div>
-    <div class="join pop" style="--d:1.1s"><img src="${LOGO}" alt="Claude Community Egypt"><div><b>مجتمع <bdi>Claude</bdi> مصر</b><span><bdi>${SITE}</bdi></span></div></div>
+    <a class="join pop" style="--d:1.1s;text-decoration:none" href="https://${SITE}" target="_blank" rel="noopener"><img src="${LOGO}" alt="Claude Community Egypt"><div><b>مجتمع <bdi>Claude</bdi> مصر</b><span><bdi>${SITE}</bdi></span></div></a>
   </div>` });
 
 // 23. Summary share card
@@ -714,12 +786,15 @@ add({ id: 'summary', theme: 'ink', dur: 0, energy: 1, html: () => `
   <div class="content">
     <div class="kicker a" style="--d:.1s;align-self:center">ملخص سنتك ${Y} مع <bdi>Claude</bdi></div>
     <img class="cardimg mt1 pop" style="--d:.2s" id="cardImg" alt="كارت ملخص سنتك مع Claude">
+    <div class="sharehint">حمّل الكارت أو الفيديو، وانشره <b>ستوري</b> أو <b>بوست</b>.</div>
     <div class="swatches" id="swatches"></div>
-    <div class="actions"><button id="saveBtn">احفظ الصورة</button><button class="ghost" id="shareBtn">شارك</button><button class="ghost" id="replayBtn">من الأول</button></div>
-    ${D.coverage?.partial ? `<div class="foot" style="text-align:center;margin-top:2.4cqw">تاريخ ${CH ? '<bdi>Claude Code</bdi> ' : ''}بتاعك بيبدأ ${dateLong(D.coverage.codeFirstDay || D.coverage.firstDay)}. <bdi>Claude Code</bdi> بيمسح الجلسات بعد ٣٠ يوم. حط <span class="ltr">"cleanupPeriodDays": 400</span> في <span class="ltr">~/.claude/settings.json</span> عشان السنة الجاية تبقى كاملة.</div>` : ''}
+    <div class="actions"><button id="saveBtn">حمّل الصورة</button><button class="ghost" id="shareBtn" hidden>شارك</button><button class="ghost" id="copyBtn">انسخ الكلام</button></div>
+    <button class="vidbtn" id="vidBtn">حمّل الـ <bdi>Wrapped</bdi> كله فيديو بالموسيقى</button>
+    <button class="replay" id="replayBtn">اتفرج تاني من الأول</button>
     <div class="presented"><span>مقدَّم من</span><img src="${LOGO}" alt="Claude Community Egypt"><a href="https://${SITE}" target="_blank" rel="noopener"><bdi>${SITE}</bdi></a></div>
-    <div class="unofficial">مشروع مجتمعي غير رسمي. مش تابع للشركة اللي بتعمل <bdi>Claude</bdi> <span style="white-space:nowrap">ولا لـ <bdi>Spotify</bdi>.</span></div>
-  </div>`,
+    <div class="unofficial">مشروع مجتمعي غير رسمي. ملوش علاقة رسمية بالشركة اللي بتعمل <bdi>Claude</bdi> <span style="white-space:nowrap">ولا بـ <bdi>Spotify</bdi>.</span></div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>`,
   enter(el) { Card.mount(el); } });
 
 /* ============================== share card (canvas, 1080x1920, right to left) ============================== */
@@ -746,7 +821,7 @@ const Card = (() => {
     x.fillStyle = th.bg; x.fillRect(0, 0, 1080, 1920);
     // decorative cut-paper shapes, mirrored to the left for a right-to-left card
     x.fillStyle = th.panel; x.globalAlpha = .9; x.beginPath(); x.arc(100, 170, 230, 0, Math.PI * 2); x.fill(); x.globalAlpha = 1;
-    x.fillStyle = th.ac; x.beginPath(); for (let i = 0; i <= 72; i++) { const a = i / 72 * Math.PI * 2, r = 70 + 16 * Math.sin(a * 6); x.lineTo(100 + r * Math.cos(a), 170 + r * Math.sin(a)); } x.fill();
+    drawMascotCtx(x, 165 - 7 * 14, 232, 14, { armR: 'wave', eyes: 'happy' });
     // header
     x.fillStyle = th.fg;
     text(`ملخص ${Y} · Claude Wrapped مصر`, 1000, 120, F(700, 32));
@@ -756,9 +831,8 @@ const Card = (() => {
     const p = D.personality || {};
     x.fillStyle = th.panel; roundRect(x, 70, 400, 940, 330, 44); x.fill();
     x.fillStyle = th.pfg; text('شخصيتي مع Claude', 960, 470, F(700, 32));
-    const pn = p.name || 'البنّاء'; const cw = p.code ? width(p.code, F(900, 72)) + 48 : 0;
+    const pn = p.name || 'البنّاء'; const cw = 0;
     const ps = fit(pn, 840 - cw, 124, 56); text(pn, 960, 470 + ps + 18, F(900, ps));
-    if (p.code) { x.globalAlpha = .55; text(p.code, 120, 470 + ps + 18, F(900, 72), 'left'); x.globalAlpha = 1; }
     { const lg = (p.legend || []).map(l => l.word).join('  ·  '); const fs = fit(lg, 840, 38, 22, 700); text(lg, 960, 690, F(700, fs)); }
     // two columns
     const colY = 820; const col = (title, items, cx) => { x.fillStyle = th.fg; text(title, cx, colY, F(700, 30));
@@ -769,39 +843,197 @@ const Card = (() => {
     if (sk.length) col((D.skills || []).length ? 'أهم الـ skills' : (D.slash || []).length ? 'أهم الأوامر' : 'أهم الأدوات', sk, 520);
     else if (CH) col('في تطبيق Claude', [cnt(CH.conversations, W.chat), `${fmt(CH.artifacts)} artifact`, `${fmt(CH.projects)} project`], 520);
     // stats grid
-    const stats = [[fmt(timeN), `${noun(timeN, timeW)} مع Claude`], [fmt(T.prompts), `${noun(T.prompts, W.prompt)} بعتها`], [fmt(T.activeDays), `${noun(T.activeDays, W.day)} حضور`],
-      D.value?.topPct != null ? [`أعلى ${D.value.topPct < 1 ? fmt1(D.value.topPct) : fmt(D.value.topPct)}٪`, 'من مستخدمي Claude Code'] : T.tokens ? [short(T.tokens), 'token'] : [fmt(T.chats || T.sessions), CH ? 'محادثة' : 'جلسة']];
+    const stats = [[fmt(timeN), `${noun(timeN, timeW)} مع Claude`], [fmt(T.prompts), `${noun(T.prompts, W.prompt)} بعتها`], [fmt(T.activeDays), `${noun(T.activeDays, W.day)} شغل`],
+      D.value?.topPct != null ? [`حوالي أعلى ${D.value.topPct < 1 ? fmt1(D.value.topPct) : fmt(D.value.topPct)}٪`, 'من مستخدمي Claude Code'] : T.tokens ? [short(T.tokens), 'token'] : [fmt(T.chats || T.sessions), CH ? 'محادثة' : 'جلسة']];
     stats.forEach(([v, l], i) => { const sx = 1000 - (i % 2) * 480, sy = 1150 + Math.floor(i / 2) * 230;
       x.fillStyle = th.fg; x.globalAlpha = .12; roundRect(x, sx - 440, sy - 10, 450, 200, 30); x.fill(); x.globalAlpha = 1;
       const vs = fit(v, 390, 92, 44); text(v, sx - 24, sy + 104, F(900, vs)); text(l, sx - 24, sy + 160, F(700, 28)); });
     // top genre line
     const g = (D.useCases || []).find(u => u.name !== 'Everything else');
-    text('النوع المفضل', 1000, 1660, F(700, 30)); text(ell(g ? genre(g.name) : 'بناء', 920, F(900, 54)), 1000, 1728, F(900, 54));
+    text('أكتر حاجة عملتها', 1000, 1660, F(700, 30)); text(ell(g ? genre(g.name) : 'بناء', 920, F(900, 54)), 1000, 1728, F(900, 54));
     // footer: presented by Claude Community Egypt
     x.globalAlpha = .25; x.fillRect(80, 1772, 920, 3); x.globalAlpha = 1;
-    text('مقدَّم من', 1000, 1852, F(700, 28));
-    const tw = width('مقدَّم من', F(700, 28));
+    text('مقدَّم من', 1000, 1836, F(700, 28));
+    x.globalAlpha = .7; text('مشروع مجتمعي غير رسمي', 1000, 1878, F(600, 22)); x.globalAlpha = 1;
+    const tw = Math.max(width('مقدَّم من', F(700, 28)), width('مشروع مجتمعي غير رسمي', F(600, 22)));
     // The plate is drawn exactly as provided; a frame in the card's text colour keeps it visible on every background.
     if (logoImg) { const s = 104, lx = 1000 - tw - 28 - s, ly = 1794; x.fillStyle = th.fg; roundRect(x, lx - 6, ly - 6, s + 12, s + 12, 24); x.fill();
       x.save(); roundRect(x, lx, ly, s, s, 18); x.clip(); x.drawImage(logoImg, lx, ly, s, s); x.restore(); x.fillStyle = th.fg; }
-    text(SITE, 80, 1852, F(700, 28), 'left');
+    text(SITE, 80, 1836, F(700, 28), 'left'); x.globalAlpha = .7; text('#ClaudeWrappedEgypt', 80, 1878, F(700, 24), 'left'); x.globalAlpha = 1;
     return c;
+  }
+  function caption() {
+    const p = D.personality || {};
+    return [`ده ملخص سنتي ${YEAR} مع Claude.`,
+      p.name ? `طلعت شخصيتي: ${p.name}${p.tagline ? '، ' + p.tagline : ''}` : null,
+      `${cnt(timeN, timeW)} و${cnt(T.prompts, W.prompt)} في ${cnt(T.activeDays, W.day)}.`,
+      '', `معمول بـ Claude Wrapped مصر، مشروع مجتمعي من مجتمع Claude مصر (${SITE}).`, '#ClaudeWrappedEgypt #ClaudeCommunityEgypt'].filter(v => v !== null).join('\n');
   }
   function roundRect(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
   async function render(el) { const c = await draw(); blob = await new Promise(r => c.toBlob(r, 'image/png')); const img = el.querySelector('#cardImg'); if (img.src) URL.revokeObjectURL(img.src); img.src = URL.createObjectURL(blob); }
   return {
+    canvas: () => draw(),
     mount(el) {
       const sw = el.querySelector('#swatches');
       sw.innerHTML = THEMES.map((t, i) => `<button style="background:${t.bg}" class="${i === theme ? 'on' : ''}" data-i="${i}" aria-label="لون ${t.name}"></button>`).join('');
       sw.querySelectorAll('button').forEach(b => b.onclick = e => { e.stopPropagation(); theme = +b.dataset.i; sw.querySelectorAll('button').forEach(z => z.classList.toggle('on', z === b)); render(el); Music.tap(); });
-      el.querySelector('#saveBtn').onclick = e => { e.stopPropagation(); if (!blob) return; const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `claude-wrapped-egypt-${YEAR}.png`; a.click(); };
-      el.querySelector('#shareBtn').onclick = async e => { e.stopPropagation(); if (!blob) return; const file = new File([blob], `claude-wrapped-egypt-${YEAR}.png`, { type: 'image/png' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: `سنتي ${YEAR} مع Claude`, text: `ده ملخص سنتي ${YEAR} مع Claude. اعمل بتاعك من ${SITE}` }); } catch {} }
-        else { el.querySelector('#saveBtn').click(); } };
+      const fileName = `claude-wrapped-egypt-${YEAR}.png`;
+      const toast = el.querySelector('#toast'); let tt = 0;
+      const say = html => { toast.innerHTML = '<button class="x" aria-label="اقفل">×</button>' + html; toast.classList.add('on');
+        toast.querySelector('.x').onclick = e => { e.stopPropagation(); toast.classList.remove('on'); }; clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 9000); };
+      const copyCaption = async () => { try { await navigator.clipboard.writeText(caption()); return true; } catch { return false; } };
+      const download = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName; a.click(); };
+      const file = () => new File([blob], fileName, { type: 'image/png' });
+      const canShareFiles = () => { try { return !!(navigator.canShare && navigator.canShare({ files: [file()] })); } catch { return false; } };
+      el.querySelector('#saveBtn').onclick = async e => { e.stopPropagation(); if (!blob) return; download(); const ok = await copyCaption();
+        say(`<b>الصورة اتحملت ✓</b>هتلاقيها في فولدر التنزيلات (<bdi>Downloads</bdi>) باسم <bdi>${fileName}</bdi>.<ol><li>افتح انستجرام أو فيسبوك وانشرها <b style="display:inline;font-size:inherit">ستوري</b>، أو ارفعها بوست على لينكدإن.</li><li>${ok ? 'الكلام اتنسخ خلاص، الزقه مع الصورة.' : 'دوس "انسخ الكلام" وحطه مع الصورة.'}</li></ol>${D.coverage?.partial ? `<div style="margin-top:1.6cqw;font-size:2.9cqw;opacity:.75">ملحوظة: <bdi>Claude Code</bdi> بيمسح الجلسات بعد ٣٠ يوم. عشان ملخص السنة الجاية يبقى كامل، حط <span class="ltr">"cleanupPeriodDays": 400</span> في <span class="ltr">~/.claude/settings.json</span>.</div>` : ''}`); };
+      el.querySelector('#copyBtn').onclick = async e => { e.stopPropagation(); const ok = await copyCaption();
+        say(ok ? '<b>الكلام اتنسخ ✓</b>الزقه مع الصورة وإنت بتنشرها.' : '<b>ما عرفناش ننسخ تلقائي</b>' + esc(caption()).replace(/\n/g, '<br>')); };
+      const shareBtn = el.querySelector('#shareBtn');
+      shareBtn.onclick = async e => { e.stopPropagation(); if (!blob) return;
+        try { await navigator.share({ files: [file()], text: caption() }); } catch {} };
+      el.querySelector('#vidBtn').onclick = e => { e.stopPropagation(); Video.make(); };
       el.querySelector('#replayBtn').onclick = e => { e.stopPropagation(); Player.go(1); };
-      render(el);
+      render(el).then(() => { if (canShareFiles()) shareBtn.hidden = false; });
     },
   };
+})();
+
+/* ============================== share: slide snapshots, share sheet, full video ============================== */
+const toastEl = (() => { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); $('#stage').append(t); return t; })();
+let toastT = 0;
+function toast(html) { toastEl.innerHTML = '<button class="x" aria-label="اقفل">×</button>' + html; toastEl.classList.add('on');
+  toastEl.querySelector('.x').onclick = e => { e.stopPropagation(); toastEl.classList.remove('on'); }; clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 9000); }
+function saveFile(url, name) { const a = document.createElement('a'); a.href = url; a.download = name; a.click(); }
+
+// Renders any slide, in its finished state, to a 1080x1920 story image (HTML in SVG foreignObject, fonts embedded).
+const Snap = (() => {
+  let fontCss = null;
+  const PAGE = document.querySelector('head style').textContent;
+  const CAP = `.cap{position:relative;width:1080px;height:1920px;container-type:size;overflow:hidden;direction:rtl;font-family:var(--display)}
+.cap .slide{opacity:1;transition:none}
+.cap *,.cap *::before,.cap *::after{animation-delay:-30s!important;animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}
+.cap .cap-hide,.cap .priv{display:none!important}`;
+  const dataUrl = b => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); });
+  async function fonts() {
+    if (fontCss !== null) return fontCss;
+    try {
+      const link = document.querySelector('link[rel="stylesheet"][href*="fonts.googleapis"]');
+      const css = (await (await fetch(link.href)).text()).split(/(?=\/\* )/).filter(b => /^\/\* (arabic|latin|latin-ext) \*\//.test(b)).join('');
+      const urls = [...new Set(css.match(/https:[^)'"]+/g) || [])], map = {};
+      await Promise.all(urls.map(async u => { map[u] = await dataUrl(await (await fetch(u)).blob()); }));
+      fontCss = css.replace(/https:[^)'"]+/g, u => map[u] || u);
+    } catch { return ''; }
+    return fontCss;
+  }
+  async function slide(i) {
+    const src = document.querySelectorAll('#slides > section')[i];
+    const sec = src.cloneNode(true); sec.classList.add('active');
+    sec.querySelectorAll('[data-count]').forEach(n => n.textContent = fmt(+n.dataset.count || 0));
+    sec.querySelectorAll('[data-w]').forEach(b => b.style.width = b.dataset.w + '%');
+    sec.querySelectorAll('img[src^="blob:"]').forEach(im => im.remove());
+    sec.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+    const wrap = document.createElement('div'); wrap.className = 'cap'; wrap.setAttribute('dir', 'rtl'); wrap.setAttribute('lang', 'ar');
+    const st = document.createElement('style'); st.textContent = (await fonts()) + PAGE + CAP; wrap.append(st, sec);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920"><foreignObject x="0" y="0" width="1080" height="1920">${new XMLSerializer().serializeToString(wrap)}</foreignObject></svg>`;
+    const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
+    await new Promise(r => setTimeout(r, 50));
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const x = c.getContext('2d');
+    x.fillStyle = src.style.background || '#161412'; x.fillRect(0, 0, 1080, 1920); x.drawImage(img, 0, 0, 1080, 1920);
+    x.fillStyle = src.style.color || '#161412'; x.globalAlpha = .8;
+    x.direction = 'rtl'; x.textAlign = 'right'; x.font = '700 34px Alexandria'; x.fillText('Claude Wrapped مصر', 1016, 96);
+    x.direction = 'ltr'; x.textAlign = 'left'; x.font = '700 30px Alexandria'; x.fillText('#ClaudeWrappedEgypt', 64, 96); x.globalAlpha = 1;
+    return c;
+  }
+  return { slide };
+})();
+
+const Sheet = (() => {
+  const el = document.createElement('div'); el.className = 'sheet'; $('#stage').append(el);
+  let open = false, pausedByMe = false;
+  el.addEventListener('pointerdown', e => e.stopPropagation()); el.addEventListener('pointerup', e => e.stopPropagation());
+  return {
+    el, get open() { return open; },
+    begin(pause) { pausedByMe = pause && !Player.paused; if (pausedByMe) Player.setPaused(true); },
+    show(html) { el.innerHTML = '<button class="x" aria-label="اقفل">×</button>' + html; el.classList.add('on'); open = true;
+      el.querySelector('.x').onclick = e => { e.stopPropagation(); this.close(); }; },
+    close() { el.classList.remove('on'); el.innerHTML = ''; open = false; if (pausedByMe) { pausedByMe = false; Player.setPaused(false); } },
+    q: sel => el.querySelector(sel),
+  };
+})();
+const canShareFile = f => { try { return !!(navigator.canShare && navigator.canShare({ files: [f] })) && matchMedia('(pointer:coarse)').matches; } catch { return false; } };
+
+async function shareSlide() {
+  const s = Player.slide; if (!s || s.private || s.quiz) return;
+  Sheet.begin(true); Sheet.show('<h3>بنجهز الصورة...</h3>');
+  try {
+    const c = await Snap.slide(Player.idx); const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+    const name = `claude-wrapped-egypt-${YEAR}-${s.id}.png`, url = URL.createObjectURL(blob), file = new File([blob], name, { type: 'image/png' });
+    const canCopy = !!(navigator.clipboard && window.ClipboardItem);
+    Sheet.show(`<img class="shot" src="${url}" alt="الشريحة كصورة"><h3>الشريحة دي جاهزة تتشارك</h3><p>مقاس ستوري. حمّلها وانشرها ستوري على انستجرام أو واتساب أو فيسبوك، أو ابعتها لصاحبك.</p>
+      <div class="actions"><button id="shDl">حمّل الصورة</button>${canShareFile(file) ? '<button class="ghost" id="shSh">شارك</button>' : ''}${canCopy ? '<button class="ghost" id="shCp">انسخ الصورة</button>' : ''}</div>`);
+    Sheet.q('#shDl').onclick = e => { e.stopPropagation(); saveFile(url, name); toast(`<b>الصورة اتحملت ✓</b>هتلاقيها في فولدر التنزيلات (<bdi>Downloads</bdi>). ارفعها ستوري وحط <bdi>#ClaudeWrappedEgypt</bdi>.`); };
+    const sh = Sheet.q('#shSh'); if (sh) sh.onclick = async e => { e.stopPropagation(); try { await navigator.share({ files: [file] }); } catch {} };
+    const cp = Sheet.q('#shCp'); if (cp) cp.onclick = async e => { e.stopPropagation();
+      try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); toast('<b>الصورة اتنسخت ✓</b>افتح لينكدإن أو واتساب ويب أو X واعمل <bdi>Paste</bdi>.'); }
+      catch { toast('<b>ما عرفناش ننسخ الصورة</b>استخدم "حمّل الصورة" بدلها.'); } };
+  } catch { Sheet.show('<h3>ما عرفناش نجهز الصورة</h3><p>جرّب تاني، أو خد screenshot للشاشة.</p>'); }
+}
+
+// Records the whole story (every slide except the private ones and the quiz, then the share card) with the live music.
+const Video = (() => {
+  const PER = 2.8, FADE = .5;
+  const pickMime = () => ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m));
+  async function make() {
+    const mime = pickMime();
+    if (!mime || !HTMLCanvasElement.prototype.captureStream) { toast('<b>المتصفح ده مش بيسجل فيديو</b>افتح الصفحة من <bdi>Chrome</bdi> أو <bdi>Edge</bdi> وجرّب تاني.'); return; }
+    const list = S.map((s, i) => ({ s, i })).filter(({ s }) => !s.private && !s.quiz && s.id !== 'summary');
+    Sheet.begin(false);
+    Sheet.show('<h3>بنجهز الفيديو</h3><p id="vMsg">بنجهز الشرايح...</p><div class="bar2"><i id="vBar"></i></div>');
+    const frames = [];
+    try {
+      for (let k = 0; k < list.length; k++) {
+        if (!Sheet.open) return;
+        Sheet.q('#vMsg').textContent = `بنجهز الشرايح: ${fmt(k + 1)} من ${fmt(list.length)}`; Sheet.q('#vBar').style.width = (k / list.length * 100) + '%';
+        frames.push({ c: await Snap.slide(list[k].i), s: list[k].s, hold: PER });
+      }
+      frames.push({ c: await Card.canvas(), s: { energy: 1 }, hold: 4.5 });
+    } catch { Sheet.show('<h3>ما عرفناش نجهز الفيديو</h3><p>جرّب تاني بعد شوية.</p>'); return; }
+    if (!Sheet.open) return;
+    let acc = 0; frames.forEach(f => { f.at = acc; acc += f.hold; }); const total = acc;
+    Sheet.show(`<h3>بنسجل الفيديو بالموسيقى</h3><p>حوالي ${fmt(Math.ceil(total))} ثانية. خلّي الصفحة دي مفتوحة لحد ما يخلص.</p><div class="bar2"><i id="vBar"></i></div>`);
+    const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920; cv.className = 'shot'; Sheet.el.insertBefore(cv, Sheet.q('h3'));
+    const x = cv.getContext('2d');
+    const paint = (c, sc, a, dx) => { x.globalAlpha = a; const w = 1080 * sc, h = 1920 * sc; x.drawImage(c, (1080 - w) / 2 + dx, (1920 - h) / 2, w, h); x.globalAlpha = 1; };
+    paint(frames[0].c, 1, 1, 0);
+    const stream = cv.captureStream(30); const audio = Music.recStart(); if (audio) audio.getAudioTracks().forEach(t => stream.addTrack(t));
+    const chunks = [], rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 5e6 });
+    rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    const stopped = new Promise(r => rec.onstop = r);
+    rec.start(500);
+    const t0 = performance.now(); let cur = -1, cancelled = false;
+    await new Promise(done => { const tick = () => {
+      if (!Sheet.open) { cancelled = true; return done(); }
+      const t = (performance.now() - t0) / 1000; if (t >= total) return done();
+      let k = frames.findIndex(f => t < f.at + f.hold); if (k < 0) k = frames.length - 1;
+      if (k !== cur) { cur = k; const s = frames[k].s; Music.setEnergy(s.energy ?? 2); if (s.cue === 'impact') Music.impact(); if (s.cue === 'riser') Music.riser(frames[k].hold - .2); }
+      const f = frames[k], lt = t - f.at, z = 1 + .035 * (lt / f.hold);
+      x.fillStyle = '#000'; x.fillRect(0, 0, 1080, 1920);
+      if (k > 0 && lt < FADE) { const e = 1 - Math.pow(1 - lt / FADE, 3); paint(frames[k - 1].c, 1.035, 1, 0); paint(f.c, z, e, -(1 - e) * 160); } else paint(f.c, z, 1, 0);
+      const bar = Sheet.q('#vBar'); if (bar) bar.style.width = (t / total * 100) + '%';
+      requestAnimationFrame(tick); }; tick(); });
+    rec.stop(); await stopped; Music.recStop(); Music.setEnergy(1);
+    if (cancelled) return;
+    const ext = mime.includes('mp4') ? 'mp4' : 'webm', blob = new Blob(chunks, { type: mime.split(';')[0] });
+    const name = `claude-wrapped-egypt-${YEAR}.${ext}`, url = URL.createObjectURL(blob), file = new File([blob], name, { type: blob.type });
+    Sheet.show(`<video class="shot" src="${url}" controls playsinline></video><h3>الفيديو جاهز ✓</h3>
+      <p>ارفعه ريلز أو ستوري على انستجرام، أو على تيك توك أو لينكدإن أو واتساب، وحط <bdi>#ClaudeWrappedEgypt</bdi>.${ext === 'webm' ? ' الملف بصيغة <bdi>WebM</bdi>، ولو تطبيق مقبلهوش حوّله لـ <bdi>MP4</bdi> الأول.' : ''}</p>
+      <div class="actions"><button id="vDl">حمّل الفيديو</button>${canShareFile(file) ? '<button class="ghost" id="vSh">شارك</button>' : ''}</div>`);
+    Sheet.q('#vDl').onclick = e => { e.stopPropagation(); saveFile(url, name); toast(`<b>الفيديو اتحمّل ✓</b>هتلاقيه في فولدر التنزيلات (<bdi>Downloads</bdi>) باسم <bdi>${name}</bdi>.`); };
+    const sh = Sheet.q('#vSh'); if (sh) sh.onclick = async e => { e.stopPropagation(); try { await navigator.share({ files: [file] }); } catch {} };
+  }
+  return { make };
 })();
 
 /* ============================== player ============================== */
@@ -834,6 +1066,7 @@ const Player = (() => {
     countUp(el); fillBars(el);
     if (started) { Music.setEnergy(s.energy); if (s.cue === 'riser') Music.riser(s.dur / 1000 - .2); if (s.cue === 'impact') Music.impact(); }
     $('#chrome').style.visibility = barsEl.style.visibility = idx === 0 ? 'hidden' : 'visible';
+    $('#btnShareSlide').style.display = s.private || s.quiz || s.id === 'summary' ? 'none' : '';
   }
   function loop(now) {
     raf = requestAnimationFrame(loop);
@@ -855,7 +1088,7 @@ const Player = (() => {
   let downAt = null;
   const release = () => { if (held) { held = false; stage.classList.toggle('paused', paused); if (!paused) Music.resume(); return true; } return false; };
   stage.addEventListener('pointerdown', e => {
-    if (e.target.closest('button,a') || !started) { downAt = null; return; }
+    if (e.target.closest('button,a,.sheet,.toast') || !started) { downAt = null; return; }
     downAt = { x: e.clientX }; held = false; clearTimeout(holdTimer);
     holdTimer = setTimeout(() => { held = true; stage.classList.add('paused'); Music.suspend(); }, 260);
   });
@@ -868,9 +1101,11 @@ const Player = (() => {
   });
   stage.addEventListener('pointerleave', () => { clearTimeout(holdTimer); downAt = null; release(); });
   $('#navPrev').onclick = () => started && prev(); $('#navNext').onclick = () => started ? next() : begin();
+  $('#btnShareSlide').onclick = e => { e.stopPropagation(); shareSlide(); };
   $('#btnPause').onclick = e => { e.stopPropagation(); setPaused(!paused); };
   $('#btnSound').onclick = e => { e.stopPropagation(); Music.toggle(); updateSound(); };
   document.addEventListener('keydown', e => {
+    if (Sheet.open) { if (e.key === 'Escape') Sheet.close(); return; }
     if (e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); started ? next() : begin(); }
     if (e.key === 'ArrowRight') started && prev();
     if (e.key === 'p') setPaused(!paused);
@@ -881,7 +1116,7 @@ const Player = (() => {
   show(0);
   document.getElementById('startBtn').onclick = e => { e.stopPropagation(); begin(); };
   raf = requestAnimationFrame(loop);
-  return { go: i => { if (!started) begin(); show(i); }, resumeAfter: ms => { waitUntil = performance.now() + ms; }, get idx() { return idx; }, count: S.length, show };
+  return { go: i => { if (!started) begin(); show(i); }, resumeAfter: ms => { waitUntil = performance.now() + ms; }, get idx() { return idx; }, get slide() { return S[idx]; }, get paused() { return paused; }, setPaused, count: S.length, show };
 })();
 </script>
 </body>

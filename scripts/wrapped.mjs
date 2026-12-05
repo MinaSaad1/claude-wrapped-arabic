@@ -275,29 +275,29 @@ const traits = {
 // Names and lines are Egyptian Arabic: this build is for Claude Community Egypt.
 const ARCHETYPES = [
   { key: 'architect', name: 'المعماري', score: traits.build * 0.6 + traits.marathon * 0.4, colors: ['#FF6B35', '#FFD23F'],
-    tagline: 'جيت تبني، وبنيت كتير.', desc: 'معظم وقتك مع Claude راح في إنك تعمل حاجات: ملفات جديدة، تعديلات كبيرة، وأنظمة كاملة. إنت بتفكر بالرسم الهندسي وسايب Claude يرص الطوب.' },
-  { key: 'owl', name: 'البومة', score: traits.night * 1.6, colors: ['#5B2EFF', '#00E5FF'],
-    tagline: 'أحلى أفكارك بتيجي بالليل.', desc: 'جزء كبير من رسايلك اتبعت بعد ٩ بالليل. والناس كلها نايمة، إنت وClaude كنتوا بتطلّعوا شغل.' },
+    tagline: 'جيت تبني، وبنيت كتير.', desc: 'معظم وقتك مع Claude كان في البنا: ملفات جديدة، تعديلات كبيرة، وأنظمة كاملة. إنت بترسم، وClaude بيبني.' },
+  { key: 'owl', name: 'السهران', score: traits.night * 1.6, colors: ['#5B2EFF', '#00E5FF'],
+    tagline: 'أحلى أفكارك بتيجي بالليل.', desc: 'جزء كبير من رسايلك اتبعت بعد ٩ بالليل. والناس نايمة، إنت وClaude كنتوا لسه شغالين.' },
   { key: 'lark', name: 'الصاحي بدري', score: traits.early * 1.4, colors: ['#FFB703', '#FF5D8F'],
     tagline: 'القهوة الأول، وبعدين Claude.', desc: 'بتخلّص أحسن شغلك قبل ما معظم الناس يفتحوا اللابتوب. الصبح هو وقتك.' },
   { key: 'delegator', name: 'المدير', score: traits.delegate * 1.1, colors: ['#00C2A8', '#B4FF39'],
-    tagline: 'ليه تشتغل لوحدك وإنت ممكن تشغّل فريق؟', desc: 'بتشغّل subagents كأنك مدير معاه ميزانية تعيين مفتوحة. إنت بتدير Claude كفريق، مش كشات.' },
-  { key: 'shipper', name: 'اللي بيسلّم', score: traits.shipper, colors: ['#FF3D71', '#FFC93C'],
-    tagline: 'لو ما اتعملهاش commit، يبقى ما حصلتش.', desc: 'جلساتك بتخلص بـ commits. Claude عندك زميل لازم يطلّع الشغل للنور.' },
-  { key: 'toolsmith', name: 'صانع الأدوات', score: traits.toolsmith * 0.9, colors: ['#7B2FF7', '#F72585'],
-    tagline: 'إنت بنيت الأدوات اللي بتبني الحاجات.', desc: 'الـ skills والـ slash commands والـ connectors هي اللي بتمشّي شغلك. حوّلت Claude لمكنة متفصّلة على مقاسك.' },
+    tagline: 'ليه تشتغل لوحدك وإنت ممكن تشغّل فريق؟', desc: 'بتوزّع الشغل على subagents كأن عندك فريق كامل. إنت مش بتكلّم Claude وبس، إنت بتديره.' },
+  { key: 'shipper', name: 'ملك التسليم', score: traits.shipper, colors: ['#FF3D71', '#FFC93C'],
+    tagline: 'الشغل اللي ما اتعملوش commit كأنه ما حصلش.', desc: 'جلساتك بتخلص بـ commits. بالنسبالك، الشغل ما بيخلصش غير لما يتسلّم.' },
+  { key: 'toolsmith', name: 'الصنايعي', score: traits.toolsmith * 0.9, colors: ['#7B2FF7', '#F72585'],
+    tagline: 'بتجهّز العدّة قبل ما تبدأ الشغل.', desc: 'الـ skills والـ slash commands والـ connectors هي اللي بتمشّي شغلك. وخلّيت Claude متفصّل على مقاسك.' },
   { key: 'marathoner', name: 'الماراثوني', score: traits.marathon * 0.85, colors: ['#0EAD69', '#3BCEAC'],
-    tagline: 'إنت مش بتبدأ جلسة. إنت بتعزّل فيها.', desc: 'جلساتك طويلة وعميقة. أول ما تمسك مشكلة، بتفضل معاها لحد ما تخلص.' },
+    tagline: 'إنت مش بتفتح جلسة، إنت بتعيش فيها.', desc: 'جلساتك طويلة وعميقة. أول ما تمسك مشكلة، بتفضل معاها لحد ما تخلص.' },
   { key: 'speedrunner', name: 'الصاروخ', score: (1 - traits.marathon) * 0.45 + traits.speed * 0.45, colors: ['#FF006E', '#3A86FF'],
     tagline: 'تدخل، تخلّص، اللي بعده.', desc: 'جلسات كتير قصيرة ومركزة. عارف إنت عايز إيه بالظبط، بتطلبه، وتكمّل.' },
   { key: 'wordsmith', name: 'الكاتب', score: caseShare('Writing & content') * 1.8, colors: ['#E63946', '#F1FAEE'],
-    tagline: 'الكيبورد بتاعك ليه صوت.', desc: 'سكريبتات، بوستات، إيميلات، وأفكار. Claude كان شريكك في الكتابة أكتر ما كان شريكك في الكود.' },
+    tagline: 'الكلام صنعتك.', desc: 'سكريبتات، بوستات، إيميلات، وأفكار. Claude كان شريكك في الكتابة أكتر ما كان شريكك في الكود.' },
   { key: 'detective', name: 'المحقق', score: caseShare('Fixing bugs') * 1.8 + traits.research * 0.15, colors: ['#2EC4B6', '#CBF3F0'],
-    tagline: 'مفيش bug بيعدّي منك.', desc: 'قضيت السنة بتدوّر على اللي بايظ وليه. رسايل الـ error مش بتخوّفك، بالعكس بتقولك تبص فين.' },
+    tagline: 'مفيش bug بيعدّي منك.', desc: 'قضيت السنة بتدوّر على اللي بايظ وليه. رسايل الـ error مش بتخوّفك، بالعكس بتدلّك على مكان المشكلة.' },
   { key: 'explorer', name: 'المستكشف', score: traits.variety * 0.6 + traits.research * 0.3, colors: ['#FB8500', '#8ECAE6'],
-    tagline: 'مشروع جديد كل ما ترمش.', desc: 'اتنقلت بين مشاريع أكتر من اللي ناس كتير بتلمسها في حياتها كلها. الفضول هو نظام التشغيل بتاعك.' },
-  { key: 'diplomat', name: 'الدبلوماسي', score: traits.polite * 0.8, colors: ['#FF8FAB', '#FFE5EC'],
-    tagline: 'ذوق، حتى مع المكن.', desc: 'قلت "لو سمحت" و"شكرًا" أكتر من أي حد تقريبًا. لو الذكاء الاصطناعي حكم الدنيا، إنت في السليم.' },
+    tagline: 'كل شوية مشروع جديد.', desc: 'اتنقلت بين مشاريع كتير جدًا السنة دي. الفضول هو اللي بيحرّكك.' },
+  { key: 'diplomat', name: 'ابن الأصول', score: traits.polite * 0.8, colors: ['#FF8FAB', '#FFE5EC'],
+    tagline: 'ذوق، حتى مع المكن.', desc: 'قلت "لو سمحت" و"شكرًا" كتير. لو الذكاء الاصطناعي حكم الدنيا في يوم، إنت في السليم.' },
 ];
 const persona = ARCHETYPES.reduce((b, a) => (a.score > b.score ? a : b));
 const runnerUp = ARCHETYPES.filter(a => a !== persona).reduce((b, a) => (a.score > b.score ? a : b));
@@ -309,9 +309,9 @@ const code = [
   medianSession >= 20 ? 'M' : 'Q',
 ].join('');
 const codeLegend = {
-  B: ['بنّاء', 'بتكتب أكتر ما بتقرا.'], R: ['قارئ', 'بتستكشف قبل ما تلمس حاجة.'],
-  D: ['مدير', 'بتسلّم الشغل لـ subagents.'], S: ['فردي', 'إنت وClaude، واحد لواحد.'],
-  O: ['بومة', 'بتولّع بالليل.'], L: ['بدري', 'بتولّع الصبح.'],
+  B: ['بنّاء', 'بتكتب أكتر ما بتقرا.'], R: ['بيقرا', 'بتستكشف قبل ما تلمس حاجة.'],
+  D: ['مدير', 'بتسلّم الشغل لـ subagents.'], S: ['سولو', 'إنت وClaude، واحد لواحد.'],
+  O: ['سهران', 'بتنشط بالليل.'], L: ['صباحي', 'بتنشط الصبح.'],
   M: ['ماراثون', 'جلسات طويلة وعميقة.'], Q: ['سريع', 'جلسات قصيرة ومركزة.'],
 };
 
@@ -328,7 +328,7 @@ const heat = {};
 for (const k of activeDayKeys) heat[k] = A.days[k].prompts || Math.max(1, Math.round((A.days[k].msgs || 0) / 4));
 const peakHour = A.hours.indexOf(Math.max(...A.hours));
 const fmtHour = h => `${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`;
-const clockLabel = peakHour >= 21 || peakHour < 4 ? 'سهران' : peakHour < 10 ? 'صاحي بدري' : peakHour < 13 ? 'بتاع شغل الصبح' : peakHour < 18 ? 'شغّيل العصر' : 'بتاع المسا';
+const clockLabel = peakHour >= 21 || peakHour < 4 ? 'بالليل متأخر' : peakHour < 10 ? 'الصبح بدري' : peakHour < 13 ? 'الصبح' : peakHour < 18 ? 'الضهر والعصر' : 'بالليل';
 const firstDay = activeDayKeys[0] || null;
 const yearStart = `${YEAR}-01-01`;
 const codeFirstDay = codeDayKeys[0] || null;
