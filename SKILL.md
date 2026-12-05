@@ -6,7 +6,7 @@ argument-hint: [path to claude.ai export zip] [--year 2026] [--name Alex]
 
 # Claude Wrapped مصر
 
-The Claude Community Egypt edition: every slide and the share card are in Egyptian Arabic, right to left. Based on github.com/nateherkai/claude-wrapped (MIT).
+The Claude Community Egypt edition: every slide and the share card are in Egyptian Arabic, right to left.
 
 One command turns a person's Claude history into a Spotify Wrapped style story: up to 23 full-screen slides with a soundtrack, then a share card they can save and post. Everything runs on their computer. No API key, no install, no upload.
 

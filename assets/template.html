@@ -9,8 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* Claude Wrapped, Claude Community Egypt edition. Egyptian Arabic, right to left.
-   Based on github.com/nateherkai/claude-wrapped (MIT). */
+/* Claude Wrapped, Claude Community Egypt edition. Egyptian Arabic, right to left. */
 :root{
   --cream:#F3EEE3; --ink:#161412; --orange:#E2653A; --lime:#C8F43A; --violet:#6C4BFF; --pink:#FF7AB8;
   --sky:#55C6F5; --sun:#FFC53D; --forest:#0F3B2D; --mint:#A3F0C4; --night:#1A1240; --terra:#D97757;
@@ -131,9 +130,9 @@ bdi{unicode-bidi:isolate}
 .toast .x{all:unset;cursor:pointer;position:absolute;top:2.4cqw;left:3.4cqw;font-size:5cqw;opacity:.6}
 .shape.bob{animation:bob 2.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-1.4cqw)}}
-.term{direction:ltr;align-self:stretch;background:#141413;color:#FAF9F5;border-radius:3.4cqw;padding:3.4cqw 4.4cqw 3.8cqw;font:600 3.5cqw/1.75 var(--mono);box-shadow:0 0 0 .6cqw #FAF9F5}
-.term .dots{display:flex;gap:1.4cqw;margin-bottom:1.4cqw}.term .dots i{width:1.9cqw;height:1.9cqw;border-radius:50%;background:#55534d}.term .dots i:first-child{background:#D97757}
-.term .p{color:#D97757}.term .ok{color:#8fae6b}.term .ar{direction:rtl;text-align:right;font-family:var(--display);font-weight:700}
+.cterm{direction:ltr;align-self:stretch;background:#141413;color:#FAF9F5;border-radius:3.4cqw;padding:3.4cqw 4.4cqw 3.8cqw;font:600 3.5cqw/1.75 var(--mono);box-shadow:0 0 0 .6cqw #FAF9F5}
+.cterm .dots{display:flex;gap:1.4cqw;margin-bottom:1.4cqw}.cterm .dots i{width:1.9cqw;height:1.9cqw;border-radius:50%;background:#55534d}.cterm .dots i:first-child{background:#D97757}
+.cterm .p{color:#D97757}.cterm .ok{color:#8fae6b}.cterm .ar{direction:rtl;text-align:right;font-family:var(--display);font-weight:700}
 .vidbtn{all:unset;cursor:pointer;display:block;text-align:center;margin-top:2.4cqw;padding:3cqw 2cqw;border-radius:99cqw;font-weight:800;font-size:3.9cqw;line-height:1.3;background:#D97757;color:#141413;position:relative;z-index:35}
 .sheet{position:absolute;inset:0;z-index:70;background:rgba(12,11,10,.98);display:none;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:9cqw 7cqw;color:#FAF9F5;text-align:center}
 .sheet.on{display:flex}
@@ -420,11 +419,11 @@ add({ id: 'cover', theme: 'cream', dur: 0, energy: 0, html: () => `
 
 // 2. Intro
 add({ id: 'intro', theme: 'orange', dur: 6000, energy: 1, html: () => `
-  ${shapes([{k:'circle',x:58,y:-6,w:70,c:'#FF8E5E',t:16},{k:'pyramid',x:-8,y:72,w:52,c:'#161412',t:20,r:4},{k:'stripes',x:70,y:76,w:30,c:'#FFF6EA',o:.5}])}
+  ${shapes([{k:'circle',x:58,y:-6,w:70,c:'#FF8E5E',t:16},{k:'pyramid',x:-8,y:80,w:46,c:'#161412',t:20,r:4},{k:'stripes',x:70,y:76,w:30,c:'#FFF6EA',o:.5}])}
   <div class="content" style="justify-content:center">
     <div class="h1 a" style="--d:.15s">${Y} كانت سنة شغل تقيل، <span style="white-space:nowrap">ليك ولـ <bdi>Claude</bdi>.</span></div>
     <div class="h3 a mt3" style="--d:1.4s">إنت طلبت، و&thinsp;<bdi>Claude</bdi> نفّذ.<br>تعالى نفتكرها سوا.</div>
-    <div class="term a mt3" style="--d:2.2s"><div class="dots"><i></i><i></i><i></i></div><div><span class="p">$</span> claude wrapped --year ${YEAR}</div><div class="ar"><span class="ok">✓</span> سنتك جاهزة. يلا بينا.</div></div>
+    <div class="cterm a mt3" style="--d:2.2s"><div class="dots"><i></i><i></i><i></i></div><div><span class="p">$</span> claude wrapped --year ${YEAR}</div><div class="ar"><span class="ok">✓</span> سنتك جاهزة. يلا بينا.</div></div>
   </div>` });
 
 // 3. First prompt
@@ -432,11 +431,11 @@ if (D.firstPrompt) {
   const fp = D.firstPrompt;
   const isAr = /[؀-ۿ]/.test(fp.text);
   add({ id: 'first', private: true, theme: 'ink', dur: 8000, energy: 1, html: () => `
-    ${shapes([{k:'grid',x:62,y:6,w:36,c:'#C8F43A',o:.5},{k:'half',x:-8,y:80,w:56,c:'#E2653A',t:15}])}
+    ${shapes([{k:'grid',x:64,y:66,w:30,c:'#C8F43A',o:.5},{k:'half',x:-8,y:93,w:56,c:'#E2653A',t:15}])}
     <div class="content">
       <div class="kicker a" style="--d:.1s">البداية</div>
       <div class="h2 a mt2" style="--d:.2s">أول رسالة بعتها في ${Y} كانت يوم ${dateLong(fp.date)}${D.coverage && D.coverage.partial ? ' (أقدم حاجة متسجلة على الجهاز)' : ''}:</div>
-      <div class="term a mt3" style="--d:.6s"><div class="top"><i></i><i></i><i></i></div><pre dir="${isAr ? 'rtl' : 'ltr'}" class="${isAr ? 'ar' : ''}"><span style="color:#E2653A">&gt; </span><span id="typed"></span><span class="cur"></span></pre></div>
+      <div class="term a mt3" style="--d:.6s"><div class="top"><i></i><i></i><i></i></div><pre dir="${isAr ? 'rtl' : 'ltr'}" class="${isAr ? 'ar' : ''}"><span style="color:#E2653A">&gt; </span><span id="typed" data-full="${esc(fp.text.length > 150 ? fp.text.slice(0, 147) + '...' : fp.text)}"></span><span class="cur"></span></pre></div>
       <div class="spacer"></div>
       <div class="body a" style="--d:1.2s">${fp.project ? 'في مشروع <b>' + L(fp.project) + '</b>. ' : ''}كل اللي جه بعد كده بدأ من السطر ده.</div>
     </div>`,
@@ -829,11 +828,11 @@ const Card = (() => {
     text('مع Claude', 1000, 340, F(900, 92));
     // personality panel
     const p = D.personality || {};
-    x.fillStyle = th.panel; roundRect(x, 70, 400, 940, 330, 44); x.fill();
+    x.fillStyle = th.panel; roundRect(x, 70, 400, 940, 368, 44); x.fill();
     x.fillStyle = th.pfg; text('شخصيتي مع Claude', 960, 470, F(700, 32));
     const pn = p.name || 'البنّاء'; const cw = 0;
     const ps = fit(pn, 840 - cw, 124, 56); text(pn, 960, 470 + ps + 18, F(900, ps));
-    { const lg = (p.legend || []).map(l => l.word).join('  ·  '); const fs = fit(lg, 840, 38, 22, 700); text(lg, 960, 690, F(700, fs)); }
+    { const lg = (p.legend || []).map(l => l.word).join('  ·  '); const fs = fit(lg, 840, 38, 22, 700); text(lg, 960, 732, F(700, fs)); }
     // two columns
     const colY = 820; const col = (title, items, cx) => { x.fillStyle = th.fg; text(title, cx, colY, F(700, 30));
       items.slice(0, 3).forEach((it, i) => { text(fmt(i + 1), cx, colY + 84 + i * 76, F(900, 46)); text(ell(it, 390, F(700, 42)), cx - 54, colY + 84 + i * 76, F(700, 42)); }); };
@@ -931,6 +930,7 @@ const Snap = (() => {
     const sec = src.cloneNode(true); sec.classList.add('active');
     sec.querySelectorAll('[data-count]').forEach(n => n.textContent = fmt(+n.dataset.count || 0));
     sec.querySelectorAll('[data-w]').forEach(b => b.style.width = b.dataset.w + '%');
+    sec.querySelectorAll('[data-full]').forEach(n => n.textContent = n.dataset.full);
     sec.querySelectorAll('img[src^="blob:"]').forEach(im => im.remove());
     sec.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
     const wrap = document.createElement('div'); wrap.className = 'cap'; wrap.setAttribute('dir', 'rtl'); wrap.setAttribute('lang', 'ar');

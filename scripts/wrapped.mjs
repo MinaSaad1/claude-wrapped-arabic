@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Claude Wrapped, Claude Community Egypt edition (Egyptian Arabic, RTL).
-// Based on github.com/nateherkai/claude-wrapped (MIT). Reads your local Claude Code history and builds a
+// Reads your local Claude Code history and builds a
 // Wrapped-style story page. Everything stays on this computer.
 //
 //   node wrapped.mjs [--year 2026] [--name Alex] [--chat <claude.ai export .zip or folder>] [--out <dir>] [--no-open]
