@@ -12,7 +12,7 @@ const WRAPPED_SCRIPT = path.join(ROOT, 'scripts', 'wrapped.mjs');
 const FIXTURE_CLAUDE_DIR = path.join(HERE, 'fixtures', 'claude');
 const FIXTURE_CHAT_JSON = path.join(HERE, 'fixtures', 'chat', 'conversations.json');
 
-function makeTempDir(prefix = 'claude-wrapped-egypt-test-') {
+function makeTempDir(prefix = 'claude-wrapped-arabic-test-') {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
 }
 
@@ -33,8 +33,8 @@ test('Test A: code history only with --name Test', () => {
     );
     assert.equal(res.status, 0, `expected exit 0, got ${res.status}\nstderr:\n${res.stderr}`);
 
-    const jsonPath = path.join(outDir, 'claude-wrapped-egypt-2026.json');
-    const htmlPath = path.join(outDir, 'claude-wrapped-egypt-2026.html');
+    const jsonPath = path.join(outDir, 'claude-wrapped-arabic-2026.json');
+    const htmlPath = path.join(outDir, 'claude-wrapped-arabic-2026.html');
     assert.equal(fs.existsSync(jsonPath), true, 'expected JSON output file to exist');
     assert.equal(fs.existsSync(htmlPath), true, 'expected HTML output file to exist');
 
@@ -71,7 +71,7 @@ test('Test B: code history combined with --chat export', async (t) => {
     );
     assert.equal(res.status, 0, `expected exit 0, got ${res.status}\nstderr:\n${res.stderr}`);
 
-    const jsonPath = path.join(outDir, 'claude-wrapped-egypt-2026.json');
+    const jsonPath = path.join(outDir, 'claude-wrapped-arabic-2026.json');
     assert.equal(fs.existsSync(jsonPath), true, 'expected JSON output file to exist');
 
     const rawJson = fs.readFileSync(jsonPath, 'utf8');
@@ -103,7 +103,7 @@ test('Test C: no --name produces null or a non-empty string', () => {
     );
     assert.equal(res.status, 0, `expected exit 0, got ${res.status}\nstderr:\n${res.stderr}`);
 
-    const jsonPath = path.join(outDir, 'claude-wrapped-egypt-2026.json');
+    const jsonPath = path.join(outDir, 'claude-wrapped-arabic-2026.json');
     const data = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
     assert.ok(
       data.name === null || (typeof data.name === 'string' && data.name.length > 0),

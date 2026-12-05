@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>سنتك مع Claude | Claude Wrapped مصر</title>
+<title>سنتك مع Claude | Claude Wrapped بالعربي</title>
 <link rel="icon" href="__FAVICON__">
 <!-- Fonts are inlined by wrapped.mjs (assets/fonts, SIL OFL), so the page needs no network at all. -->
 <style id="fonts">/*__FONTS__*/</style>
@@ -35,7 +35,7 @@ bdi{unicode-bidi:isolate}
 .nav:hover{background:rgba(255,255,255,.2)}
 @media (max-width:900px){.nav{display:none}}
 /* slides */
-.slide{position:absolute;inset:0;padding:17cqw 8cqw 9cqw;display:flex;flex-direction:column;overflow:clip;opacity:0;pointer-events:none;transition:opacity .45s ease}
+.slide{position:absolute;inset:0;padding:17cqw 8cqw 16cqw;display:flex;flex-direction:column;overflow:clip;opacity:0;pointer-events:none;transition:opacity .45s ease}
 .slide.active{opacity:1;pointer-events:auto}
 .slide .shapes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .slide .content{position:relative;z-index:2;display:flex;flex-direction:column;height:100%}
@@ -116,6 +116,10 @@ bdi{unicode-bidi:isolate}
 .actions button{all:unset;cursor:pointer;flex:1;text-align:center;padding:3cqw 2cqw;border-radius:99cqw;font-weight:800;font-size:3.9cqw;line-height:1.3;white-space:nowrap;background:#fff;color:var(--ink)}
 .actions button[hidden]{display:none}
 .actions button.ghost{background:transparent;color:#fff;border:.5cqw solid rgba(255,255,255,.6)}
+.cfoot{position:absolute;z-index:3;inset-inline:0;bottom:0;display:flex;align-items:center;gap:2.4cqw;padding:2.6cqw 8cqw 4cqw;background:var(--bg);box-shadow:inset 0 .35cqw 0 color-mix(in srgb,currentColor 18%,transparent);font:800 3.1cqw/1.15 var(--display)}
+.cfoot img{height:7.4cqw;width:7.4cqw;border-radius:1.6cqw;box-shadow:0 0 0 .5cqw currentColor}
+.cfoot small{display:block;font:600 2.3cqw/1.2 var(--display);opacity:.7;margin-bottom:.5cqw}
+.cfoot .site{margin-inline-start:auto;font:800 3.1cqw/1 var(--display);direction:ltr;opacity:.85}
 .presented{display:flex;align-items:center;justify-content:center;gap:2.6cqw;margin-top:3.4cqw;font:700 3cqw/1.2 var(--display)}
 .presented img{height:9cqw;width:9cqw;border-radius:2cqw}
 .presented a{color:inherit;text-decoration:none;opacity:.8}
@@ -146,6 +150,7 @@ button:focus-visible,a:focus-visible{outline:.6cqw solid #FFC53D;outline-offset:
 .start svg{width:5cqw;height:5cqw;fill:currentColor;transform:scaleX(-1)}
 .byline{display:flex;align-items:center;gap:2.6cqw;font:700 3.1cqw/1.35 var(--display)}
 .byline img{width:11cqw;height:11cqw;border-radius:2.4cqw;flex:none}
+.byline .site{font-weight:800;opacity:.75;direction:ltr;unicode-bidi:isolate}
 .traits{display:grid;gap:2.2cqw}.trait{display:grid;grid-template-columns:24cqw 1fr 11cqw;align-items:center;gap:2.4cqw;font:700 3.2cqw/1.3 var(--display)}.trait span:last-child{text-align:left}.tm{position:relative;height:2.4cqw;border-radius:2cqw;background:rgba(255,255,255,.28);overflow:hidden}.tm i{position:absolute;right:0;top:0;bottom:0;border-radius:2cqw;background:#fff}
 .ring{position:absolute;width:150cqw;height:150cqw;right:-80cqw;bottom:-72cqw;animation:spin 40s linear infinite;direction:ltr}
 .ring text{font:800 7.4px var(--display);letter-spacing:1.2px}
@@ -368,7 +373,7 @@ const useMin = hours < 2, timeN = useMin ? Math.max(1, T.minutes || Math.round(h
 // 1. Cover
 add({ id: 'cover', theme: 'cream', dur: 0, energy: 0, html: () => `
   <svg class="ring" viewBox="0 0 200 200"><defs><path id="cp" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
-  <text fill="${P.cream.ac}"><textPath href="#cp">CLAUDE WRAPPED ${YEAR} · CLAUDE COMMUNITY EGYPT · CLAUDE WRAPPED ${YEAR} · EGYPT ·</textPath></text></svg>
+  <text fill="${P.cream.ac}"><textPath href="#cp">CLAUDE COMMUNITY EGYPT · CLAUDEEGYPT.COM · CLAUDE WRAPPED ${YEAR} ·</textPath></text></svg>
   ${shapes([{k:'pyramid',x:64,y:60,w:28,c:'#E2653A',t:22,r:3},{k:'circle',x:74,y:10,w:26,c:'#6C4BFF',t:12}])}
   <div class="content">
     <div class="kicker a" style="--d:.1s">${firstName ? L(firstName) + '، عاملينلك حاجة' : 'عاملينلك حاجة'}</div>
@@ -377,7 +382,7 @@ add({ id: 'cover', theme: 'cream', dur: 0, energy: 0, html: () => `
     <div class="spacer"></div>
     <div class="a cap-hide" style="--d:.7s"><button class="start" id="startBtn"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>يلا بينا</button></div>
     <div class="small a mt2 cap-hide" style="--d:.9s;max-width:72cqw">علّي الصوت. الحكاية دي متعملة من سجل <bdi>Claude</bdi> اللي على جهازك، ومفيش أي بيانات بتخرج منه. وفي الآخر هتاخد كارت وفيديو تشاركهم.</div>
-    <div class="byline a mt2" style="--d:1.05s"><img src="${LOGO}" alt="Claude Community Egypt"><span>مقدَّم من<br>مجتمع <bdi>Claude</bdi> مصر</span></div>
+    <div class="byline a mt2" style="--d:1.05s"><img src="${LOGO}" alt="Claude Community Egypt"><span>مقدَّم من<br>مجتمع <bdi>Claude</bdi> مصر<br><b class="site">${SITE}</b></span></div>
   </div>` });
 
 // 2. Intro
@@ -702,7 +707,7 @@ if (D.value?.topPct != null) {
       <div class="h2 a mt2" style="--d:.2s">إنت في أعلى</div>
       <div class="big pop" style="--d:.4s;color:#C8F43A;font-size:30cqw">${tp < 1 ? fmt1(tp) : fmt(tp)}٪</div>
       <div class="h2 a" style="--d:.7s">من مستخدمي <bdi>Claude Code</bdi> (تقريبًا).</div>
-      <div class="dots mt3 a" style="--d:1s">${Array.from({ length: 1000 }, (_, i) => `<i class="${i < lit ? 'me' : ''}"></i>`).reverse().join('')}</div>
+      <div class="dots mt3 a" style="--d:1s;grid-template-columns:repeat(50,1fr);gap:.45cqw">${Array.from({ length: 1000 }, (_, i) => `<i class="${i < lit ? 'me' : ''}"></i>`).reverse().join('')}</div>
       <div class="spacer"></div>
       <div class="foot a" style="--d:1.6s">تقدير من استخدامك اليومي مقارنة بالأرقام الرسمية المنشورة عن <bdi>Claude Code</bdi> في الشركات (حوالي ١٣ دولار في اليوم في المتوسط، وأقل من ٣٠ دولار لـ ٩٠٪ من المستخدمين). كل نقطة هنا = مستخدم من كل ألف.</div>
     </div>` });
@@ -738,7 +743,7 @@ add({ id: 'community', theme: 'terra', dur: 7000, energy: 2, html: () => `
   <div class="content">
     <div class="kicker a" style="--d:.1s">قبل ما نختم</div>
     <div class="h1 a mt2" style="--d:.2s">السنة الجاية، متبنيش لوحدك.</div>
-    <div class="body a mt2" style="--d:.7s;max-width:78cqw">مجتمع <bdi>Claude</bdi> مصر بيعمل لقاءات وورش و&thinsp;<bdi>build days</bdi> ببلاش، لأي حد في مصر بيستخدم <bdi>Claude</bdi>، بالعربي والإنجليزي. شارك ملخصك بهاشتاج <bdi>#ClaudeWrappedEgypt</bdi> عشان نشوف كروتكم.</div>
+    <div class="body a mt2" style="--d:.7s;max-width:78cqw">مجتمع <bdi>Claude</bdi> مصر بيعمل لقاءات وورش و&thinsp;<bdi>build days</bdi> ببلاش، لأي حد في مصر بيستخدم <bdi>Claude</bdi>، بالعربي والإنجليزي. شارك ملخصك بهاشتاج <bdi>#ClaudeCommunityEgypt</bdi> عشان نشوف كروتكم.</div>
     <div class="spacer"></div>
     <a class="join pop" style="--d:1.1s;text-decoration:none" href="https://${SITE}" target="_blank" rel="noopener"><img src="${LOGO}" alt="Claude Community Egypt"><div><b>مجتمع <bdi>Claude</bdi> مصر</b><span><bdi>${SITE}</bdi></span></div></a>
   </div>` });
@@ -785,7 +790,7 @@ const Card = (() => {
     x.fillStyle = th.panel; x.globalAlpha = .9; x.beginPath(); x.arc(100, 170, 230, 0, Math.PI * 2); x.fill(); x.globalAlpha = 1;
     // header
     x.fillStyle = th.fg;
-    text(`ملخص ${Y} · Claude Wrapped مصر`, 1000, 120, F(700, 32));
+    text(`ملخص ${Y} · Claude Wrapped بالعربي`, 1000, 120, F(700, 32));
     const nm = firstName ? `سنة ${firstName}` : 'سنتي'; text(ell(nm, 700, F(900, 92)), 1000, 238, F(900, 92));
     text('مع Claude', 1000, 340, F(900, 92));
     // personality panel
@@ -812,15 +817,17 @@ const Card = (() => {
     // top genre line
     const g = (D.useCases || []).find(u => u.name !== 'Everything else');
     text('أكتر حاجة عملتها', 1000, 1660, F(700, 30)); text(ell(g ? genre(g.name) : 'بناء', 920, F(900, 54)), 1000, 1728, F(900, 54));
-    // footer: presented by Claude Community Egypt
-    x.globalAlpha = .25; x.fillRect(80, 1772, 920, 3); x.globalAlpha = 1;
-    text('مقدَّم من', 1000, 1836, F(700, 28));
-    x.globalAlpha = .7; text('مشروع مجتمعي غير رسمي', 1000, 1878, F(600, 22)); x.globalAlpha = 1;
-    const tw = Math.max(width('مقدَّم من', F(700, 28)), width('مشروع مجتمعي غير رسمي', F(600, 22)));
+    // footer: the community block, big enough to read when the card is shared as a story
+    x.globalAlpha = .25; x.fillRect(80, 1764, 920, 3); x.globalAlpha = 1;
+    const k1 = F(700, 26), k2 = F(900, 40), k3 = F(600, 22);
+    x.globalAlpha = .75; text('مقدَّم من', 1000, 1812, k1); x.globalAlpha = 1;
+    text('مجتمع Claude مصر', 1000, 1862, k2);
+    x.globalAlpha = .7; text('مشروع مجتمعي غير رسمي', 1000, 1898, k3); x.globalAlpha = 1;
+    const tw = Math.max(width('مقدَّم من', k1), width('مجتمع Claude مصر', k2), width('مشروع مجتمعي غير رسمي', k3));
     // The plate is drawn exactly as provided; a frame in the card's text colour keeps it visible on every background.
-    if (logoImg) { const s = 104, lx = 1000 - tw - 28 - s, ly = 1794; x.fillStyle = th.fg; roundRect(x, lx - 6, ly - 6, s + 12, s + 12, 24); x.fill();
-      x.save(); roundRect(x, lx, ly, s, s, 18); x.clip(); x.drawImage(logoImg, lx, ly, s, s); x.restore(); x.fillStyle = th.fg; }
-    text(SITE, 80, 1836, F(700, 28), 'left'); x.globalAlpha = .7; text('#ClaudeWrappedEgypt', 80, 1878, F(700, 24), 'left'); x.globalAlpha = 1;
+    if (logoImg) { const s = 112, lx = 1000 - tw - 24 - s, ly = 1790; x.fillStyle = th.fg; roundRect(x, lx - 6, ly - 6, s + 12, s + 12, 24); x.fill();
+      x.save(); roundRect(x, lx, ly, s, s, 20); x.clip(); x.drawImage(logoImg, lx, ly, s, s); x.restore(); x.fillStyle = th.fg; }
+    text(SITE, 80, 1850, F(900, 34), 'left'); x.globalAlpha = .7; text('#ClaudeCommunityEgypt', 80, 1894, F(700, 24), 'left'); x.globalAlpha = 1;
     return c;
   }
   function caption() {
@@ -828,7 +835,7 @@ const Card = (() => {
     return [`ده ملخص سنتي ${YEAR} مع Claude.`,
       p.name ? `طلعت شخصيتي: ${p.name}${p.tagline ? '، ' + p.tagline : ''}` : null,
       `${cnt(timeN, timeW)} و${cnt(T.prompts, W.prompt)} في ${cnt(T.activeDays, W.day)}.`,
-      '', `معمول بـ Claude Wrapped مصر، مشروع مجتمعي من مجتمع Claude مصر (${SITE}).`, '#ClaudeWrappedEgypt #ClaudeCommunityEgypt'].filter(v => v !== null).join('\n');
+      '', `معمول بـ Claude Wrapped بالعربي، مشروع مجتمعي من مجتمع Claude مصر (${SITE}).`, '#ClaudeCommunityEgypt'].filter(v => v !== null).join('\n');
   }
   function roundRect(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
   async function render(el) { const c = await draw(); blob = await new Promise(r => c.toBlob(r, 'image/png')); const img = el.querySelector('#cardImg'); if (img.src) URL.revokeObjectURL(img.src); img.src = URL.createObjectURL(blob); }
@@ -838,7 +845,7 @@ const Card = (() => {
       const sw = el.querySelector('#swatches');
       sw.innerHTML = THEMES.map((t, i) => `<button style="background:${t.bg}" class="${i === theme ? 'on' : ''}" data-i="${i}" aria-label="لون ${t.name}"></button>`).join('');
       sw.querySelectorAll('button').forEach(b => b.onclick = e => { e.stopPropagation(); theme = +b.dataset.i; sw.querySelectorAll('button').forEach(z => z.classList.toggle('on', z === b)); render(el); Music.tap(); });
-      const fileName = `claude-wrapped-egypt-${YEAR}.png`;
+      const fileName = `claude-wrapped-arabic-${YEAR}.png`;
       const toast = el.querySelector('#toast'); let tt = 0;
       const say = html => { toast.innerHTML = '<button class="x" aria-label="اقفل">×</button>' + html; toast.classList.add('on');
         toast.querySelector('.x').onclick = e => { e.stopPropagation(); toast.classList.remove('on'); }; clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 9000); };
@@ -898,8 +905,8 @@ const Snap = (() => {
     const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const x = c.getContext('2d');
     x.fillStyle = src.style.background || '#161412'; x.fillRect(0, 0, 1080, 1920); x.drawImage(img, 0, 0, 1080, 1920);
     x.fillStyle = src.style.color || '#161412'; x.globalAlpha = .8;
-    x.direction = 'rtl'; x.textAlign = 'right'; x.font = '700 34px Alexandria'; x.fillText('Claude Wrapped مصر', 1016, 96);
-    x.direction = 'ltr'; x.textAlign = 'left'; x.font = '700 30px Alexandria'; x.fillText('#ClaudeWrappedEgypt', 64, 96); x.globalAlpha = 1;
+    x.direction = 'rtl'; x.textAlign = 'right'; x.font = '700 34px Alexandria'; x.fillText('Claude Wrapped بالعربي', 1016, 96);
+    x.direction = 'ltr'; x.textAlign = 'left'; x.font = '700 30px Alexandria'; x.fillText('#ClaudeCommunityEgypt', 64, 96); x.globalAlpha = 1;
     return c;
   }
   return { slide };
@@ -925,11 +932,11 @@ async function shareSlide() {
   Sheet.begin(true); Sheet.show('<h3>بنجهز الصورة...</h3>');
   try {
     const c = await Snap.slide(Player.idx); const blob = await new Promise(r => c.toBlob(r, 'image/png'));
-    const name = `claude-wrapped-egypt-${YEAR}-${s.id}.png`, url = URL.createObjectURL(blob), file = new File([blob], name, { type: 'image/png' });
+    const name = `claude-wrapped-arabic-${YEAR}-${s.id}.png`, url = URL.createObjectURL(blob), file = new File([blob], name, { type: 'image/png' });
     const canCopy = !!(navigator.clipboard && window.ClipboardItem);
     Sheet.show(`<img class="shot" src="${url}" alt="الشريحة كصورة"><h3>الشريحة دي جاهزة تتشارك</h3><p>مقاس ستوري. حمّلها وانشرها ستوري على انستجرام أو واتساب أو فيسبوك، أو ابعتها لصاحبك.</p>
       <div class="actions"><button id="shDl">حمّل الصورة</button>${canShareFile(file) ? '<button class="ghost" id="shSh">شارك</button>' : ''}${canCopy ? '<button class="ghost" id="shCp">انسخ الصورة</button>' : ''}</div>`);
-    Sheet.q('#shDl').onclick = e => { e.stopPropagation(); saveFile(url, name); toast(`<b>الصورة اتحملت ✓</b>هتلاقيها في فولدر التنزيلات (<bdi>Downloads</bdi>). ارفعها ستوري وحط <bdi>#ClaudeWrappedEgypt</bdi>.`); };
+    Sheet.q('#shDl').onclick = e => { e.stopPropagation(); saveFile(url, name); toast(`<b>الصورة اتحملت ✓</b>هتلاقيها في فولدر التنزيلات (<bdi>Downloads</bdi>). ارفعها ستوري وحط <bdi>#ClaudeCommunityEgypt</bdi>.`); };
     const sh = Sheet.q('#shSh'); if (sh) sh.onclick = async e => { e.stopPropagation(); try { await navigator.share({ files: [file] }); } catch {} };
     const cp = Sheet.q('#shCp'); if (cp) cp.onclick = async e => { e.stopPropagation();
       try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); toast('<b>الصورة اتنسخت ✓</b>افتح لينكدإن أو واتساب ويب أو X واعمل <bdi>Paste</bdi>.'); }
@@ -982,9 +989,9 @@ const Video = (() => {
     rec.stop(); await stopped; Music.recStop(); Music.setEnergy(1);
     if (cancelled) return;
     const ext = mime.includes('mp4') ? 'mp4' : 'webm', blob = new Blob(chunks, { type: mime.split(';')[0] });
-    const name = `claude-wrapped-egypt-${YEAR}.${ext}`, url = URL.createObjectURL(blob), file = new File([blob], name, { type: blob.type });
+    const name = `claude-wrapped-arabic-${YEAR}.${ext}`, url = URL.createObjectURL(blob), file = new File([blob], name, { type: blob.type });
     Sheet.show(`<video class="shot" src="${url}" controls playsinline></video><h3>الفيديو جاهز ✓</h3>
-      <p>ارفعه ريلز أو ستوري على انستجرام، أو على تيك توك أو لينكدإن أو واتساب، وحط <bdi>#ClaudeWrappedEgypt</bdi>.${ext === 'webm' ? ' الملف بصيغة <bdi>WebM</bdi>، ولو تطبيق مقبلهوش حوّله لـ <bdi>MP4</bdi> الأول.' : ''}</p>
+      <p>ارفعه ريلز أو ستوري على انستجرام، أو على تيك توك أو لينكدإن أو واتساب، وحط <bdi>#ClaudeCommunityEgypt</bdi>.${ext === 'webm' ? ' الملف بصيغة <bdi>WebM</bdi>، ولو تطبيق مقبلهوش حوّله لـ <bdi>MP4</bdi> الأول.' : ''}</p>
       <div class="actions"><button id="vDl">حمّل الفيديو</button>${canShareFile(file) ? '<button class="ghost" id="vSh">شارك</button>' : ''}</div>`);
     Sheet.q('#vDl').onclick = e => { e.stopPropagation(); saveFile(url, name); toast(`<b>الفيديو اتحمّل ✓</b>هتلاقيه في فولدر التنزيلات (<bdi>Downloads</bdi>) باسم <bdi>${name}</bdi>.`); };
     const sh = Sheet.q('#vSh'); if (sh) sh.onclick = async e => { e.stopPropagation(); try { await navigator.share({ files: [file] }); } catch {} };
@@ -996,7 +1003,10 @@ const Video = (() => {
 const Player = (() => {
   const stage = $('#stage'), host = $('#slides'), barsEl = $('#bars');
   let idx = 0, t0 = 0, elapsed = 0, paused = false, raf = 0, holdTimer = 0, held = false, started = false, waitUntil = 0;
-  host.innerHTML = S.map((s, i) => `<section class="slide" data-i="${i}" style="background:${P[s.theme].bg};color:${P[s.theme].fg}">${s.html()}</section>`).join('');
+  // Every slide carries the community footer, so any slide shared as a story image says where it came from.
+  const NO_FOOT = new Set(['cover', 'community', 'summary']);
+  const FOOT = `<div class="cfoot"><img src="${LOGO}" alt="Claude Community Egypt"><span><small>مقدَّم من</small>مجتمع <bdi>Claude</bdi> مصر</span><span class="site">${SITE}</span></div>`;
+  host.innerHTML = S.map((s, i) => `<section class="slide" data-i="${i}" style="--bg:${P[s.theme].bg};background:${P[s.theme].bg};color:${P[s.theme].fg}">${s.html()}${NO_FOOT.has(s.id) ? '' : FOOT}</section>`).join('');
   barsEl.innerHTML = S.map(() => '<div class="bar"><i></i></div>').join('');
   const slides = [...host.children], fills = [...barsEl.querySelectorAll('i')];
 

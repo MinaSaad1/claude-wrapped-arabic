@@ -1,10 +1,10 @@
 ---
-name: claude-wrapped-egypt
-description: Use when someone says "claude wrapped", "/claude-wrapped-egypt", "Claude Wrapped مصر", "سنتي مع Claude", "ملخص سنتي مع Claude", "my year with Claude", or asks for a Spotify Wrapped style recap of how they used Claude, in Arabic. Reads the local Claude Code history on this computer (sessions, prompts, models, skills, tools, projects, hours), plus a claude.ai chat export if they give one, then builds an Egyptian Arabic, right-to-left story page with music, a guess-the-number quiz, a Claude personality, and a shareable 1080x1920 summary card, presented by Claude Community Egypt. Nothing is uploaded.
+name: claude-wrapped-arabic
+description: Use when someone says "claude wrapped", "/claude-wrapped-arabic", "Claude Wrapped بالعربي", "سنتي مع Claude", "ملخص سنتي مع Claude", "my year with Claude", or asks for a Spotify Wrapped style recap of how they used Claude, in Arabic. Reads the local Claude Code history on this computer (sessions, prompts, models, skills, tools, projects, hours), plus a claude.ai chat export if they give one, then builds an Egyptian Arabic, right-to-left story page with music, a guess-the-number quiz, a Claude personality, and a shareable 1080x1920 summary card, presented by Claude Community Egypt. Nothing is uploaded.
 argument-hint: [path to claude.ai export zip] [--year 2026] [--name Alex]
 ---
 
-# Claude Wrapped مصر
+# Claude Wrapped بالعربي
 
 The Claude Community Egypt edition: every slide and the share card are in Egyptian Arabic, right to left.
 
@@ -37,12 +37,12 @@ It reads two sources:
    ```
 
    - Big histories take a minute or two (about 2 minutes for 30 GB). Run it in the background if your harness allows, and tell them it's scanning.
-   - `--no-open` skips opening the browser. `--out <dir>` changes where files go (default `~/claude-wrapped-egypt/`).
+   - `--no-open` skips opening the browser. `--out <dir>` changes where files go (default `~/claude-wrapped-arabic/`).
    - `--year 2025` builds an earlier year if their history reaches back that far.
    - If it exits saying there's no history, they've barely used Claude Code on this computer. If they mostly use the Claude app, walk them through the export: on claude.ai or Claude Desktop, Settings > Privacy > Export data. Anthropic emails a download link that expires after 24 hours and isn't available from the phone apps. On Team and Enterprise plans an owner may have to allow it. Then run again with `--chat`.
    - If it says it couldn't read the export, it still builds from the Claude Code logs when there are any. Tell them what failed.
 
-4. Read the JSON written next to the page (`claude-wrapped-egypt-<year>.json`) and give them a short teaser in Egyptian Arabic, without spoiling the reveals: their hours, top model, and that a personality is waiting at the end. Then give the page path and tell them to turn the sound on and tap through (tap the left side to go forward, the right side to go back).
+4. Read the JSON written next to the page (`claude-wrapped-arabic-<year>.json`) and give them a short teaser in Egyptian Arabic, without spoiling the reveals: their hours, top model, and that a personality is waiting at the end. Then give the page path and tell them to turn the sound on and tap through (tap the left side to go forward, the right side to go back).
 
 5. If `coverage.partial` is true in the JSON, tell them in one line: Claude Code deletes sessions older than 30 days by default, so the Claude Code part of their Wrapped starts on `coverage.codeFirstDay`. Adding `"cleanupPeriodDays": 400` to `~/.claude/settings.json` keeps a full year for next time. Don't change their settings for them unless they ask. If they also use the Claude app, a chat export fills in the rest of the year, because claude.ai keeps chat history.
 

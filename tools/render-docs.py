@@ -35,7 +35,7 @@ def build_page(tmp: Path) -> Path:
     env = {**os.environ, "CLAUDE_CONFIG_DIR": str(ROOT / "test" / "fixtures" / "claude")}
     subprocess.run(["node", str(ROOT / "scripts" / "wrapped.mjs"), "--no-open", "--year", "2026", "--out", str(tmp)],
                    check=True, env=env, capture_output=True)
-    return tmp / "claude-wrapped-egypt-2026.html"
+    return tmp / "claude-wrapped-arabic-2026.html"
 
 
 def save(data_url: str, path: Path):

@@ -22,7 +22,7 @@ const arg = (name, def) => { const i = argv.indexOf('--' + name); return i === -
 const YEAR = Number(arg('year', new Date().getFullYear()));
 const OPEN = !argv.includes('--no-open');
 const CHAT = (v => (v && v !== true ? String(v) : null))(arg('chat', null));
-const OUT_DIR = path.resolve(String(arg('out', path.join(os.homedir(), 'claude-wrapped-egypt'))));
+const OUT_DIR = path.resolve(String(arg('out', path.join(os.homedir(), 'claude-wrapped-arabic'))));
 const CLAUDE_DIR = process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude');
 const log = (...a) => process.stderr.write(a.join(' ') + '\n');
 
@@ -385,7 +385,7 @@ const data = {
 
 // ---------- render ----------
 fs.mkdirSync(OUT_DIR, { recursive: true });
-const jsonPath = path.join(OUT_DIR, `claude-wrapped-egypt-${YEAR}.json`);
+const jsonPath = path.join(OUT_DIR, `claude-wrapped-arabic-${YEAR}.json`);
 fs.writeFileSync(jsonPath, JSON.stringify(data, null, 2));
 const tpl = fs.readFileSync(path.join(SKILL, 'assets', 'template.html'), 'utf8');
 const b64 = f => fs.readFileSync(path.join(SKILL, 'assets', f)).toString('base64');
@@ -403,7 +403,7 @@ const html = tpl
   .replace('/*__WRAPPED_DATA__*/null', JSON.stringify(data).replace(/</g, '\\u003c'))
   .replaceAll('__COMMUNITY_LOGO__', 'data:image/png;base64,' + b64('community-logo.png'))
   .replaceAll('__FAVICON__', 'data:image/png;base64,' + b64('favicon.png'));
-const htmlPath = path.join(OUT_DIR, `claude-wrapped-egypt-${YEAR}.html`);
+const htmlPath = path.join(OUT_DIR, `claude-wrapped-arabic-${YEAR}.html`);
 fs.writeFileSync(htmlPath, html);
 
 const t = data.totals;
