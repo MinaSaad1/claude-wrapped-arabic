@@ -1,7 +1,7 @@
 ---
 name: claude-wrapped-arabic
 description: Use when someone says "claude wrapped", "/claude-wrapped-arabic", "Claude Wrapped بالعربي", "سنتي مع Claude", "ملخص سنتي مع Claude", "my year with Claude", or asks for a Spotify Wrapped style recap of how they used Claude, in Arabic. Reads the local Claude Code history on this computer (sessions, prompts, models, skills, tools, projects, hours), plus a claude.ai chat export if they give one, then builds an Egyptian Arabic, right-to-left story page with music, a guess-the-number quiz, a Claude personality, and a shareable 1080x1920 summary card, presented by Claude Community Egypt. Nothing is uploaded.
-argument-hint: [path to claude.ai export zip] [--year 2026] [--name Alex]
+argument-hint: "[path to claude.ai export zip] [--year 2026] [--name Alex]"
 ---
 
 # Claude Wrapped بالعربي
